@@ -1,0 +1,45 @@
+---
+name: e2e-ci
+description: Running Playwright end-to-end suites in CI, including sharding, blob reports, traces, retries and secrets on GitHub Actions, Jenkins and Azure DevOps. Use when adding or fixing a pipeline that runs Playwright specs.
+---
+
+# Playwright in CI
+
+Keep one Playwright config for every platform. Only the pipeline file changes. Check the current Playwright docs for action and image versions before writing them, because they change often.
+
+## Strategy
+
+- **Shard** with `--shard=<i>/<N>`. Set `fullyParallel: true` so one large file doesn't fill a shard.
+- **Merge reports.** Use the `blob` reporter in CI, then run `npx playwright merge-reports --reporter html ./all-blob-reports` in a final job.
+- **Pin the browser environment.** Use the official Playwright image that matches the installed version, or cache browsers by Playwright version.
+- **Retry only in CI**, for example `retries: process.env.CI ? 2 : 0`. A test that passes on retry still has a bug.
+- **Keep evidence.** Record traces on first retry and upload reports even when tests fail.
+- **Split by stage.** Run `@smoke` on pull requests and the full suite on merge or nightly.
+- **Protect secrets.** Never commit `storageState` or credentials. Seed data through the API.
+- Never run against production.
+
+## GitHub Actions
+
+- Matrix over `shardIndex` and `shardTotal`, with `fail-fast: false`.
+- Upload each shard's `blob-report` with `if: ${{ !cancelled() }}`.
+- The merge job uses `needs` and the same condition, downloads with `pattern: blob-report-*` and `merge-multiple: true`, then merges.
+
+## Jenkins
+
+- Run in the Playwright Docker image, with one `parallel` or `matrix` stage per shard.
+- `stash` each blob report, then `unstash` them in a merge stage.
+- Publish JUnit results and archive reports in `post { always { ... } }`.
+
+## Azure DevOps
+
+- Use `strategy: parallel` or a matrix over shards, in the Playwright container.
+- Publish JUnit results, and pass blob reports between jobs as pipeline artifacts.
+
+## Common failures
+
+| Symptom | Fix |
+|---|---|
+| One shard takes much longer | `fullyParallel: true`, or split the large file |
+| Merge fails on a missing report | Upload on failure too, and check that the shard ran |
+| Passes locally, fails in CI | Match the browser image, then read the trace |
+| CI minutes grow | Fewer shards, smoke tests on pull requests |

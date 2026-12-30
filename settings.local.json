@@ -35,8 +35,11 @@
       "Bash(git push:*)"
     ],
     "ask": [
-      "Bash(git reset --hard:*)",
-      "Bash(git rebase -i:*)"
+      "Bash(git reset *--hard*)",
+      "Bash(git rebase -i:*)",
+      "Bash(git checkout -- *)",
+      "Bash(git checkout .)",
+      "Bash(node -e *)"
     ]
   },
   "hooks": {

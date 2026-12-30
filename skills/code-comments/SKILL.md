@@ -32,7 +32,7 @@ Comment the **why**, never the **what**. The code already shows what it does; a 
 
 ## Format & hygiene
 
-- Terse: one line where one line does; reserve paragraphs for genuinely complex logic.
+- One short line. Default to no comment. If the reason needs a paragraph, put it in the commit or PR description.
 - Place comments above the code they describe; short clarifiers may trail.
 - Use standard tags only, consistently: `TODO`, `FIXME`, `NOTE`, `HACK`, `WARNING`.
 - A comment that will go stale is a liability — keep it in sync with the code, or delete it. A wrong comment is worse than none.

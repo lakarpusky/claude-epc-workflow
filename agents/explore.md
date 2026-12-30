@@ -4,7 +4,6 @@ description: Read-only codebase reconnaissance. Use to locate files, trace usage
 color: purple
 model: haiku
 tools: Read, Grep, Glob
-memory: local
 omitClaudeMd: true
 maxTurns: 10
 ---

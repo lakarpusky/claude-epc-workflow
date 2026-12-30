@@ -8,6 +8,21 @@
   "env": {
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
   },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/hooks/lint-edited.sh\"",
+            "timeout": 60,
+            "statusMessage": "Linting edited file"
+          }
+        ]
+      }
+    ]
+  },
   "permissions": {
     "allow": [
       "Bash(ls:*)",
@@ -44,12 +59,14 @@
       "Bash(git reflog)",
       "Bash(git merge-base:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)",
       "Bash(git stash:*)",
       "Bash(eslint:*)",
       "Bash(prettier:*)",
       "Bash(tsc:*)",
       "Bash(jest:*)",
+      "Bash(npx tsc *)",
+      "Bash(npx eslint *)",
+      "Bash(npx jest *)",
       "Bash(vitest:*)",
       "Read(package.json)",
       "Read(tsconfig.json)",
@@ -61,8 +78,11 @@
     "ask": [
       "Bash(rm -rf:*)",
       "Bash(rm -r:*)",
-      "Bash(git push --force:*)",
-      "Bash(git push --force-with-lease:*)"
+      "Bash(git push *)",
+      "Bash(git commit *)",
+      "Bash(git stash drop *)",
+      "Bash(git stash clear)",
+      "Bash(git branch -D *)"
     ],
     "deny": [
       "Bash(curl:*)",
@@ -92,9 +112,11 @@
       "Bash(mysql:*)",
       "Bash(redis-cli:*)",
       "Bash(mongo:*)",
-      "Write(.env)",
-      "Write(~/.ssh/*)",
-      "Write(/etc/*)"
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.*.local)",
+      "Read(~/.ssh/**)",
+      "Edit(//etc/**)"
     ]
   }
 }
