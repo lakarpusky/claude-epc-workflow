@@ -1,21 +1,49 @@
 # Claude EPC Workflow
 
-Explore, plan, code and verify frontend changes in Claude Code. One command runs the workflow in your main conversation, skills add knowledge when it's needed, and agents handle isolated work.
+Explore, plan, code and verify changes in Claude Code. Nothing is coded until you approve the plan.
 
-## How it works
+```
+/epc [mode] [task]
+```
 
-| Part | Role |
+1. **Explore:** loads the matching skills and reads the code.
+2. **Plan:** writes it to files and stops for your review.
+3. **Code, test, verify, review:** tracks each step in those files.
+4. **Report:** a short summary, including what it skipped.
+
+It never opens a browser or runs E2E specs, and commits only when you ask.
+
+| Mode | Use when |
 |---|---|
-| `/epc` | Runs one change from exploration to review |
-| Skills | React, testing, performance, PWA, E2E in CI, `connect()` migration, comments |
-| Agents | `Explore` searches, `git-wizard` recovers, `e2e-pilot` writes Playwright specs |
-| Hook | Lints each file right after Claude edits it |
+| `quick` | The fix is clear. Skips code review |
+| `standard` (default) | Most changes |
+| `architect` | You want to compare options first |
+| `emergency` | Production is broken |
 
-Code is written in the main conversation, so planning, coding and testing share context.
+## Task files
+
+```
+tasks/orders-filter/
+├── plan.md   request, assumptions, approach, decisions
+└── task.md   status, skills, steps, checks, next step
+```
+
+Run `/epc orders-filter` to continue after `/clear`, or to start from a `task.md` you wrote yourself. To keep them out of git, add `tasks/` to `.git/info/exclude`.
+
+## What's included
+
+| Type | Items |
+|---|---|
+| Skills | **Frontend:** `react-ui`, `testing`, `js-performance`, `pwa`, `connect-to-hooks`, `e2e-ci`<br>**Platforms:** `rust`, `ios`, `wow-addon` (WoW 1.12)<br>**Any project:** `code-comments` |
+| Agents | `Explore` searches, `git-wizard` recovers, `e2e-pilot` writes Playwright specs |
+| Commands | `/epc`, `/analyze-codebase` (fills in `CLAUDE.md`), `/debt-audit` |
+| Hook | Lints each JS or TS file after an edit |
+
+For another language, add `skills/<language>/SKILL.md`. Without one, `/epc` follows the project's `CLAUDE.md` and code.
 
 ## Install
 
-Needs `jq` for the hook and `ripgrep` for the project commands.
+Needs `jq` and `ripgrep`.
 
 ```bash
 git clone https://github.com/lakarpusky/claude-epc-workflow.git /tmp/claude-epc
@@ -28,56 +56,12 @@ cp /tmp/claude-epc/hooks/lint-edited.sh ~/.claude/hooks/
 chmod +x ~/.claude/hooks/lint-edited.sh
 ```
 
-Then copy the `PostToolUse` block from `settings.json` into your own settings. The hook doesn't run without it.
+Then copy the `PostToolUse` block from `settings.json` into yours, or the hook won't run. Use the rest of both settings files as a reference. [COMPANIONS.md](./COMPANIONS.md) covers the optional `CLAUDE.md` files.
 
-### Upgrading from v1
-
-Remove the agents that are now skills, or both versions will run together:
-
-```bash
-rm ~/.claude/agents/{react-virtuoso,javascript-specialist,test-sentinel,pwa-architect}.md
-rm ~/.claude/hooks/verify-frontend.sh
-```
-
-If you installed `karpathy-guidelines`, you can remove it too. Its principles are now in [CLAUDE.md](./CLAUDE.md).
-
-## Usage
-
-```
-/epc [mode] [task]
-```
-
-| Mode | Use when |
-|---|---|
-| `quick` | The fix is already clear |
-| `standard` (default) | Most changes |
-| `architect` | You want options compared before choosing |
-| `emergency` | Production is broken |
-
-It asks before changing more than 3 files, never opens a browser or runs E2E specs, and commits only when you ask.
-
-## New project
-
-1. Run `/analyze-codebase` to fill in a `CLAUDE.md` from the template.
-2. Run `/debt-audit` for a prioritized report.
-3. Put rules for one part of the code in `.claude/rules/` with `paths`.
-
-## Settings
-
-`settings.json` (user) and `settings.local.json` (project) are references to compare with your own, not to copy whole.
-
-Personal defaults and the project template are described in [COMPANIONS.md](./COMPANIONS.md).
-
-## Scope
-
-**Covered:** frontend JavaScript and TypeScript, React, Jest and React Testing Library, Playwright E2E and its CI pipelines, Progressive Web Apps, and Git recovery.
-
-**Not covered:** backend beyond JavaScript basics, Vue, Svelte, Angular, Cypress, infrastructure, native and cross-platform mobile, and games.
+**From v1:** delete `react-virtuoso`, `javascript-specialist`, `test-sentinel` and `pwa-architect` from `~/.claude/agents/`, and `verify-frontend.sh` from `~/.claude/hooks/`. They were replaced.
 
 ## Credits
 
-Some rules in `CLAUDE.md` come from Forrest Chang's [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) (MIT), based on [Andrej Karpathy's notes on LLM coding](https://x.com/karpathy/status/2015883857489522876).
-
-## License
+Some rules in `CLAUDE.md` come from [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) (MIT) by Forrest Chang, based on [Andrej Karpathy's notes](https://x.com/karpathy/status/2015883857489522876).
 
 [MIT](./LICENSE)
