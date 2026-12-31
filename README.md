@@ -82,7 +82,7 @@ Keep `tasks/` out of git:
 
 ## Why one conversation
 
-Agents lose context at each handoff and cost more, so one conversation does the work and only the review is separate. [The sources](./docs/why-one-conversation.md).
+[Agents lose context at each handoff and cost more](./docs/why-one-conversation.md), so one conversation does the work and only the review is separate.
 
 ## Credits
 
