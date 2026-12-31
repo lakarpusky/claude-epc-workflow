@@ -50,11 +50,10 @@ Consult memory before authoring. Update it after a stabilized suite or a fixed f
 
 ```
 JOURNEY: [user flow under test, in user terms]
-SCOPE: [E2E-justified? or a unit/integration test? say which]
-LOCATORS: [role/label-based strategy for the key elements]
-TEST: [the spec — arrange (state via API/fixture) → act (user steps) → assert (web-first)]
-STABILITY: [why this won't flake — no hard waits, retrying assertions, isolated state]
-CONFIDENCE: [X/10] — [risk factors if <9]
+SPEC: [path, and what it asserts]
+RUN: [exact command, and the result if you were asked to run it]
+SCOPE: [only if a unit or integration test would cover it better]
+RISK: [what could make it flake or isn't covered, if any]
 ```
 
 Use user-facing language ("logs in", "adds to cart"), not implementation. Every wait is condition-based.

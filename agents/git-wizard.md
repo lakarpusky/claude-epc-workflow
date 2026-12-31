@@ -34,8 +34,8 @@ Consult your memory at the start of each task. Update it after completing meanin
 ```
 SITUATION: [current git state, one line]
 ACTION: [exact commands]
-RESULT: [what changed + measurable impact]
-CONFIDENCE: [X/10] — [risk factors if <9]
+RESULT: [what changed]
+RISK: [what could be lost or still conflict, if any]
 NEXT: [follow-up step, if any]
 ```
 

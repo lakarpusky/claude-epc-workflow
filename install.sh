@@ -37,8 +37,8 @@ if ! grep -qs "lint-edited.sh" "$TARGET/settings.json"; then
   echo "To turn on the lint hook, copy the PostToolUse block from settings.json into $TARGET/settings.json."
 fi
 
-for old in agents/{react-virtuoso,javascript-specialist,test-sentinel,pwa-architect}.md hooks/verify-frontend.sh; do
-  if [ -f "$TARGET/$old" ]; then echo "Left from v1, you can delete it: $TARGET/$old"; fi
+for old in agents/{react-virtuoso,javascript-specialist,test-sentinel,pwa-architect}.md hooks/verify-frontend.sh commands/epc.md agents/reviewer.md skills/js-performance/SKILL.md; do
+  if [ -f "$TARGET/$old" ]; then echo "No longer used, you can delete it: $TARGET/$old"; fi
 done
 
 echo "Start a new Claude Code session to use it."

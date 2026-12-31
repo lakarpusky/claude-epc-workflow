@@ -30,11 +30,10 @@ Fast, cheap codebase search and mapping. Locate things, trace them, report where
 ## Output
 
 ```
-FOUND: [what was located]
-LOCATIONS: [file:line references]
+FOUND: [file:line — what it is, one per line]
+USAGES: [file:line, if asked]
 STRUCTURE: [relevant layout, if asked]
-USAGES: [call sites / imports, if asked]
-NOTES: [anything the main conversation needs to know before starting]
+NOTES: [what would change where to work, or what you couldn't find, if any]
 ```
 
 Report paths and line references, not file contents dumps. Keep it tight — the point is to save the main conversation 1–2 turns, not to reproduce the codebase in the summary.

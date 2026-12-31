@@ -1,15 +1,15 @@
 # Claude EPC Workflow
 
-Explore, plan, code and verify changes in Claude Code. Nothing is coded until you approve the plan.
+Explore, plan, code and verify changes in Claude Code. Nothing is coded until the plan is approved: by `review` when it's clear, by you when there's something to decide.
 
 > Built for `/model sonnet` and `/effort high` on a Pro plan.
 
 1. **Explore:** loads the matching skills and reads the code.
-2. **Plan:** writes it to files and stops for your review.
-3. **Code, test, verify, review:** tracks each step in those files.
-4. **Report:** a short summary, including what it skipped.
+2. **Plan:** compares options and recommends one. `review` checks it against your request and the code. You get only what your words, the project's rules and its code don't answer.
+3. **Code, check, review:** `/epc` fixes what `review` finds, three rounds at most. If they disagree, you decide.
+4. **Report:** only what the diff can't show you: what it decided, the risks, what else is affected and bugs it found.
 
-It never opens a browser or runs E2E specs, and commits only when you ask.
+It never opens a browser or runs E2E specs. It writes tests and commits only when you ask.
 
 ## Install
 
@@ -42,17 +42,28 @@ The rest of the settings are only a reference. [COMPANIONS.md](./COMPANIONS.md) 
 
 | Mode | Use when |
 |---|---|
-| `quick` | The fix is clear. Skips the `reviewer` agent |
+| `quick` | The fix is clear. Skips the options and `review`, and starts by itself unless it has a question |
 | `standard` (default) | Most changes |
-| `architect` | You want to compare options first |
+| `architect` | You want a deeper comparison and to choose yourself |
 | `emergency` | Production is broken |
+
+### How it runs
+
+![How a task runs: you type /epc and the issue, /epc explores, plans, codes and verifies, the review agent checks the plan and the code, and you read the diff at the end](./docs/workflow.svg)
+
+You only act in the green boxes. `quick` skips `review`, and `architect` and `emergency` always stop at `DECIDE`.
+
+### Big tasks
+
+A request that holds several tasks in different contexts is split into parts. Each one works on its own, gets its own review and waits for you to read the diff. Then run `/clear` and `/epc <task>` to start the next one with a clean context.
 
 ### Task files
 
 ```
 tasks/orders-filter/
-├── plan.md   request, assumptions, approach, decisions
-└── task.md   status, skills, steps, checks, next step
+├── plan.md     request, options, files, decisions
+├── task.md     status, skills, steps, checks, next step
+└── review.md   what `review` found
 ```
 
 Run `/epc orders-filter` to continue after `/clear`, or to start from a `task.md` you wrote.
@@ -63,15 +74,17 @@ Run `/epc orders-filter` to continue after `/clear`, or to start from a `task.md
 
 | Type | Items |
 |---|---|
-| Frontend skills | `react-ui`, `testing`, `js-performance`, `pwa`, `connect-to-hooks`, `e2e-ci` |
-| Platform skills | `rust`, `ios`, `wow-addon` (WoW 1.12) |
-| General skill | `code-comments` |
-| Agents | `reviewer` checks the change, `Explore` searches, `git-wizard` recovers, `e2e-pilot` writes Playwright specs |
-| Commands | `/epc`, `/analyze-codebase` (fills in `CLAUDE.md`), `/debt-audit` |
+| Frontend skills | `javascript`, `react-ui`, `testing`, `pwa`, `connect-to-hooks`, `e2e-ci` |
+| General skills | `review-standards` (how to judge a solution), `code-comments` |
+| Only for `/epc` | `epc-plan`, `epc-big-tasks` |
+| Agents | `review` checks the plan and does the final PR review, `Explore` searches, `git-wizard` recovers, `e2e-pilot` writes Playwright specs |
+| Commands | `/epc`, `/analyze-codebase` (fills in `CLAUDE.md`), `/debt-audit`, `/ruminate` |
 | Hook | Lints each JS or TS file after an edit |
 
 - **Models:** the agents run on Sonnet, and `Explore` on Haiku. Change them with `model:` and `effort:` in each agent.
-- **Other languages:** add `skills/<language>/SKILL.md`. Without one, `/epc` follows the project's `CLAUDE.md` and code.
+- **Your standards:** edit `review-standards`, which the plan and `review` both use. A language skill can add `references/review.md`, which only `review` reads. For what only applies to one project, add `.claude/skills/review-cases/SKILL.md` there.
+- **Corrections you repeat:** `/ruminate [days]` reads what you typed in the project's past conversations and proposes rules. Claude Code deletes conversations after 30 days, unless you raise `cleanupPeriodDays`.
+- **Other languages:** add `~/.claude/skills/<language>/SKILL.md` and `/epc` loads it when the task needs it. Without one, `/epc` follows the project's `CLAUDE.md` and code.
 
 ## Why not a team of agents
 
@@ -91,5 +104,7 @@ Teams still fit parallel research and large mechanical changes. v1 and this vers
 ## Credits
 
 Some rules in `CLAUDE.md` come from [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) (MIT) by Forrest Chang, based on [Andrej Karpathy's notes](https://x.com/karpathy/status/2015883857489522876).
+
+`/ruminate`, the "from scratch" option in every plan and the numbered review findings are adapted from [brainmaxxing](https://github.com/poteto/brainmaxxing) (MIT) by Lauren Tan ([@poteto](https://github.com/poteto)). Thank you!
 
 [MIT](./LICENSE)

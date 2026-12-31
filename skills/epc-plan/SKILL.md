@@ -1,0 +1,39 @@
+---
+name: epc-plan
+description: "Only for /epc: how to write the plan and who approves it."
+user-invocable: false
+---
+
+# The plan
+
+Write `plan.md` with my request word for word, and the text of the issue if there is one, never only your version of it. Then:
+
+- **The cause,** for a bug, with the file and line that prove it.
+- **At least two options,** in one or two lines each, and the simplest one that solves the cause recommended. One of them answers this: if the requirement had existed from the start, how would the code look? Leave out any you wouldn't ship. If there's really only one, say why.
+- **The first five questions of `review-standards`** for that option. Answer them all, but write only what isn't obvious from the rest: the real case that needs each new piece, what you searched for before adding it, and callers outside the files below.
+- **Every file** you'll change, create or delete, and what changes in it.
+- **What can fail** and how you'll verify it, only for what this change can break. For UI, check the loading, empty and error states and the widths, and write the ones that change.
+- **Each assumption** the plan depends on, with the line or doc link that proves it, or `NOT CHECKED`.
+- **`Not included`:** cases the request works without, with their cost. Don't add them: I choose.
+
+Then write the steps in `task.md`. A step is one change you can check on its own. If the request is really several tasks in different contexts, load `epc-big-tasks` and split it. A context has its own files, skills and decisions. Many steps or many files for a single result are still one task.
+
+If it's the same change in many files, read each one before you group them. Do one first to prove the approach, then the rest, and list the ones to leave alone and why.
+
+## Who approves it
+
+It comes to me, without asking `review`, if:
+
+- the mode is `architect` or `emergency`, or it has parts
+- something in it is `Always the user's` in `review-standards`
+- it depends on something marked `NOT CHECKED`, or the cause isn't proven
+- two options are close, or I'd give something up with the one you recommend
+- it decides how the feature works, and `What settles a doubt` in `review-standards` doesn't answer it
+
+Otherwise give the `review` agent the plan's path and the list in `Skills`, and say it's a plan. It checks it once. Add its findings to `review.md`:
+
+- **`GO`:** start.
+- **`FIX`:** update only the parts it marked, and start. If the line a finding cites doesn't say what it claims, drop it and write the proof in `review.md`. If you disagree with the solution, or read my words differently, it comes to me.
+- **`ASK THE USER`:** update the parts marked with a `P` first, then bring me only the questions, starting with any about my request.
+
+When it comes to me, set the status to `waiting for me` and use `DECIDE`. I may edit the files, so read them again before starting.
