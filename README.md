@@ -1,14 +1,20 @@
 # Claude EPC Workflow
 
-One command that explores, plans, codes, checks and commits a change in Claude Code. A separate agent, `review`, checks the plan and the code. You only decide what your words, the project's rules and its code don't answer, and confirm the commit.
+One command that takes a change from the issue to the commit in Claude Code.
+
+- **`/epc`** explores, plans, codes and tests, all in one conversation.
+- **`review`**, a separate agent, checks the plan and the code.
+- **You** decide only what the project can't answer, and confirm the commit.
 
 > Built for `/model sonnet` and `/effort high` on a Pro plan.
 
 ![How a task runs: you type /epc and the issue, /epc explores, plans, codes and verifies, the review agent checks the plan and the code, and when it approves, /epc runs all the tests and asks you to confirm the commit](./docs/workflow.svg)
 
-You only act in the green boxes. At the end it tells you what the diff can't: what it decided, the risks, what else is affected and bugs it found.
+You only act in the green boxes.
 
-It never opens a browser, runs E2E specs, installs dependencies or commits without your yes. It writes tests only when you ask.
+- **It reports** only what the diff can't show: its decisions, the risks, what else is affected and bugs it found.
+- **It writes tests** only when you ask.
+- **It never** opens a browser, runs E2E specs, installs dependencies or commits without your yes.
 
 > **Work in progress:** when a task ends with nothing to report, it will commit by itself.
 
@@ -21,9 +27,15 @@ git clone https://github.com/lakarpusky/claude-epc-workflow.git
 cd claude-epc-workflow && ./install.sh
 ```
 
-It copies everything into `~/.claude` and backs up what it replaces. To update, or to upgrade from v1, run `git pull && ./install.sh`.
+It copies everything into `~/.claude` and backs up what it replaces.
 
-It never touches these two, so they're up to you:
+To update, or to upgrade from v1:
+
+```bash
+git pull && ./install.sh
+```
+
+These two are up to you, because it never touches them:
 
 - **`settings.json`:** copy the `PostToolUse` block into yours, or the lint hook won't run. The rest is only a reference.
 - **`CLAUDE.md`:** optional. See [Companions.md](./Companions.md).
