@@ -103,7 +103,7 @@ A [hook](./hooks/lint-edited.sh) also lints each JS or TS file after an edit.
 
 The workflow is my own. A few rules and ideas come from these two projects, both under MIT. Thank you!
 
-- [Some rules in `CLAUDE.md`](https://github.com/forrestchang/andrej-karpathy-skills), by Forrest Chang, based on [Andrej Karpathy's notes](https://x.com/karpathy/status/2015883857489522876).
-- [`/ruminate`, the "from scratch" option in every plan and the numbered review findings](https://github.com/poteto/brainmaxxing), by Lauren Tan ([@poteto](https://github.com/poteto)).
+- [Some rules](https://github.com/forrestchang/andrej-karpathy-skills) in `CLAUDE.md` by Forrest Chang, based on [Andrej Karpathy's notes](https://x.com/karpathy/status/2015883857489522876).
+- `/ruminate`, [the "from scratch" option in every plan and the numbered review findings](https://github.com/poteto/brainmaxxing) by Lauren Tan ([@poteto](https://github.com/poteto)).
 
 [MIT](./LICENSE)
