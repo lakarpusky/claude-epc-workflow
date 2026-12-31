@@ -86,8 +86,9 @@ Keep `tasks/` out of git:
 
 ## Credits
 
-Some rules in `CLAUDE.md` come from [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) (MIT) by Forrest Chang, based on [Andrej Karpathy's notes](https://x.com/karpathy/status/2015883857489522876).
+Adapted from other people's work, both under MIT. Thank you!
 
-`/ruminate`, the "from scratch" option in every plan and the numbered review findings are adapted from [brainmaxxing](https://github.com/poteto/brainmaxxing) (MIT) by Lauren Tan ([@poteto](https://github.com/poteto)). Thank you!
+- [Some rules in `CLAUDE.md`](https://github.com/forrestchang/andrej-karpathy-skills), by Forrest Chang, based on [Andrej Karpathy's notes](https://x.com/karpathy/status/2015883857489522876).
+- [`/ruminate`, the "from scratch" option in every plan and the numbered review findings](https://github.com/poteto/brainmaxxing), by Lauren Tan ([@poteto](https://github.com/poteto)).
 
 [MIT](./LICENSE)
