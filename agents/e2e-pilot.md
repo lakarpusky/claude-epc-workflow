@@ -151,6 +151,10 @@ await expect(page.getByRole('heading', { level: 1 })).toHaveText('Welcome');
 - **Authenticate once**: a setup project logs in and saves `storageState`; every test reuses it instead of logging in through the UI each time. Multiple roles → one stored state per role.
 - Create prerequisites via API/DB/fixtures, not by driving prerequisite UI. Clicking through five screens to reach the screen under test is slow and flaky.
 - Reset/seed data deterministically so a rerun behaves identically.
+- A click on save proves nothing: wait for its response, check that it's OK, then go on.
+- A helper that opens a dropdown, menu or dialog closes it on every path, also when it finds nothing.
+- Fill or toggle every field the form shows. In your report, never count a field as covered if the spec doesn't touch it.
+- When you change a shared helper, check the spec that already worked, not only the one that failed.
 
 ## Network
 

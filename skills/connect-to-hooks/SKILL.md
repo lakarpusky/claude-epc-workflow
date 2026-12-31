@@ -11,9 +11,9 @@ The goal is the same behavior with different plumbing. Most breakages here pass 
 
 ## Before editing
 
-1. Run `grep -nE "connect\("` on each file. Work from the number of matches, not the file list. One file can hold several connected components.
+1. Run `grep -nE "connect\("` on each file. Work from the number of matches, not the file list. One file can hold several connected components. The pattern also finds `disconnect(` and `reconnect(`: don't count those.
 2. Skip class components. Hooks don't work in them. List them as deferred, and don't add a wrapper to host the selectors.
-3. Check what `connect` wraps: the component itself, a `React.memo`, or a thin wrapper that forwards `{...props}`.
+3. Check what `connect` wraps: the component itself, a `React.memo`, a thin wrapper that forwards `{...props}`, or a function that returns a class.
 4. Find every render site and every importer, default and named.
 5. Read the model's `initialState` and reducers to learn which keys really exist.
 

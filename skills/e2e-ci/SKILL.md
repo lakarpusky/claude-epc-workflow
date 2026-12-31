@@ -11,12 +11,13 @@ Keep one Playwright config for every platform. Only the pipeline file changes. C
 
 - **Shard** with `--shard=<i>/<N>`. Set `fullyParallel: true` so one large file doesn't fill a shard.
 - **Merge reports.** Use the `blob` reporter in CI, then run `npx playwright merge-reports --reporter html ./all-blob-reports` in a final job.
-- **Pin the browser environment.** Use the official image, `mcr.microsoft.com/playwright`, with the tag that matches the installed version, or cache browsers by Playwright version.
+- **Pin the browser environment.** Use the official image, `mcr.microsoft.com/playwright`, with the tag that matches the installed version (`v<X.Y.Z>-noble`), or cache `~/.cache/ms-playwright` by Playwright version. Don't trust the browsers of a self-hosted machine.
 - **Add the `junit` reporter** next to `blob`, so results show in the platform's own test view.
 - **Retry only in CI**, for example `retries: process.env.CI ? 2 : 0`. A test that passes on retry still has a bug.
-- **Keep evidence.** Record traces on first retry and upload reports, screenshots and videos even when tests fail. A failure has to be solvable from them, without running it locally.
-- **Split by stage.** Run `@smoke` on pull requests and the full suite on merge or nightly.
-- **Protect secrets.** Never commit `storageState` or credentials. Seed data through the API.
+- **Keep evidence.** Record traces on first retry and upload reports, screenshots and videos even when tests fail, with a retention limit. A failure has to be solvable from them, without running it locally.
+- **Split by stage.** Run `@smoke` on pull requests and the full suite (`@regression`) on merge or nightly.
+- **Match the shards to the suite.** Too many only burn minutes.
+- **Protect secrets.** Never commit `storageState` or credentials: create it in a setup job, or inject it from the platform's secrets or OIDC. Seed data through the API.
 - **Run against a preview deploy,** never production, and make the job a required check before merging.
 
 ## GitHub Actions
@@ -34,7 +35,8 @@ Keep one Playwright config for every platform. Only the pipeline file changes. C
 ## Azure DevOps
 
 - Use `strategy: parallel` or a matrix over shards, in the Playwright container.
-- Publish JUnit results, and pass blob reports between jobs as pipeline artifacts.
+- Publish JUnit results with `PublishTestResults`, and pass blob reports between jobs with `PublishPipelineArtifact`.
+- Gate the release with `environments` and approval checks, against a preview slot.
 
 ## Common failures
 

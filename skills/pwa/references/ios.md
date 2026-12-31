@@ -2,7 +2,7 @@
 
 Confirm each point for the iOS versions you support. This area changes often.
 
-- Set `<link rel="apple-touch-icon">` explicitly.
+- Set `<link rel="apple-touch-icon">` explicitly. It overrides the manifest icons.
 - There's no `beforeinstallprompt`. Show "Share, then Add to Home Screen" instructions, and hide them once the app runs standalone.
 - An installed app can be closed when the user switches away. Restore state from storage on every start.
 - Test OAuth and two-factor sign-in in the installed app, because the round trip can lose context.

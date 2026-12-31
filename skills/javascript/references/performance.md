@@ -19,6 +19,8 @@ If the project has no targets, start from these and say they're an assumption:
 - **Page:** LCP under 2.5s, INP under 200ms, CLS under 0.1
 - **Interaction:** under 100ms, animations at 60fps
 - **Bundle:** 200KB for the initial load, 50KB per lazy chunk
+- **Lighthouse:** performance above 90
+- **Browsers:** the last two versions of the main ones
 
 ## CPU
 
@@ -44,5 +46,7 @@ const result = items.filter(({ id }) => ids.has(id));
 - Import only what you use, and lazy-load heavy screens.
 
 ## Report
+
+After the change, check that nothing else got worse: bundle, memory and console errors.
 
 Give the before and after numbers, the complexity if it changed (`O(n²)` to `O(n)`), how you measured them, and what got worse, such as memory, bundle size or complexity. If you couldn't measure, say "not measured".

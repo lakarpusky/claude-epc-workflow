@@ -15,11 +15,12 @@ If the project already has a `CLAUDE.md`, don't overwrite it. Show me the change
 ```bash
 ls
 ls config src
+ls packages apps
 rg --files -g 'package.json' -g '!**/node_modules/**'
 rg --files --hidden -g '.umirc.*' -g '*.config.*' -g 'tsconfig*.json' -g 'jsconfig.json' -g '.eslintrc*' -g '!**/node_modules/**'
 ```
 
-Read `package.json`, the main config and the route file. In UmiJS, routes, theme and proxy usually live in `config/`. Find the entry points from the framework's conventions, not from file names alone.
+Read `package.json`, the main config and the route file. In UmiJS, routes, theme and proxy usually live in `config/`. Find the entry points from the framework's conventions, not from file names alone. If it's a monorepo, ask which package first. Note the path aliases, the barrel files and how files are named.
 
 ## 2. State and data
 
@@ -47,7 +48,7 @@ Large files that change often are the riskiest, along with the ones many others 
 rg --files -g '*.{test,spec}.{js,jsx,ts,tsx}' -g '!**/node_modules/**'
 ```
 
-Note the runner, the render helper and which critical paths have no tests.
+Note the runner, the render helper which critical paths have no tests, and any known flaky ones.
 
 ## Write it
 

@@ -10,6 +10,7 @@ The repo comes first. Use its helpers, request layer and conventions before addi
 ## Data
 
 - Ask how big it gets. `find` is fine for 100 items. For thousands, or for a lookup that runs often, build a `Map` or `Set` once.
+- `Set` for unique values, `Map` for frequent lookups or keys that aren't strings, objects and arrays for what goes through JSON.
 - `'key' in obj`, not `hasOwnProperty`, on plain objects.
 - To normalize a value, reassign one `let`. Don't add a second name or a function called on the spot.
 - In a class, use a getter for a value that's only read.
@@ -37,7 +38,9 @@ The repo comes first. Use its helpers, request layer and conventions before addi
 Split by how hard a file is to follow, never by line count.
 
 - **Split** when it mixes responsibilities, when related code is several screens apart, when it imports from five or more unrelated modules, when its parts can't be tested alone or when it risks a circular import.
-- **Keep together** functions that call each other, share private state or a cache, or change together in the git history.
+- **Keep together** functions that call each other, share private state or a cache, belong to one atomic operation, or change together in the git history.
+
+As a guide, not a limit: 100 to 200 lines for a utility, 150 to 300 for a feature, 100 to 250 for a service, and up to 400 for a complex algorithm.
 
 ## Read when relevant
 

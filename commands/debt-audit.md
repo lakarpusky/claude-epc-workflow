@@ -31,13 +31,13 @@ git log --since="90 days ago" -i --grep="fix" --grep="hotfix" --format= --name-o
 
 ## 3. Categories
 
-- **Code quality**: files over 1000 lines, deep nesting, long functions, duplicated logic, `TODO`, `FIXME` and `HACK`
-- **Tests**: critical paths without tests, skipped or flaky tests, coverage if the project already measures it
+- **Code quality**: files over 1000 lines, 4 or more levels of nesting, functions over 200 lines, duplicated logic, `TODO`, `FIXME` and `HACK`
+- **Tests**: critical paths without tests, skipped or flaky tests, test files against source files, coverage if the project already measures it
 - **Dependencies**: known vulnerabilities (`npm audit` or the stack's equivalent), deprecated or unused packages, major versions behind
-- **Design**: circular imports, files with many imports, components doing several jobs, the same problem solved in different ways
-- **Documentation**: outdated README, commented-out code, unexplained workarounds
+- **Design**: circular imports, files with 15 or more imports, components over 500 lines or doing several jobs, the same problem solved in different ways
+- **Documentation**: outdated README, commented-out code, unexplained workarounds, missing types or PropTypes where the project uses them
 - **Infrastructure**: outdated runtimes, missing CI checks, scattered environment config
-- **Performance**: heavy imports, unbounded caches, repeated requests, large lists without virtualization
+- **Performance**: heavy imports or ones that can't be tree-shaken, unbounded caches, base64 files in state, repeated or chained requests, large components without memoization, large lists without virtualization
 
 Open the file before you report it. If it looks like a deliberate shortcut, say so: it may be worth keeping. Mark anything you couldn't confirm as "needs verification".
 
@@ -62,7 +62,8 @@ Write to `tasks/debt-audit-report.md`:
 1. Summary: counts by severity and the three items to fix first
 2. Top 10: severity, file, problem, impact, fix, rough effort
 3. Full list, grouped by category
-4. Suggested order of work
+4. Suggested order of work, with the total effort
 5. Recommended `CLAUDE.md` updates: ready-to-paste lines for Known issues and File risk map. Don't edit `CLAUDE.md`.
+6. Numbers to compare next time: coverage, files over 1000 lines, critical vulnerabilities, major versions behind and `TODO` count
 
 Report only numbers you measured, and label effort as an estimate. In the reply, give the counts, the top three and the report path.

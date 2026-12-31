@@ -18,6 +18,8 @@ Each line is a sign, then what to do instead. Look for the same idea in other fo
 - A global patch that intercepts calls so nobody has to change them: change the calls.
 - A condition based on something nobody checked with real data: keep the simple one that's proven.
 - "The code next to it does the same": a copied hack isn't a convention.
+- "Do it like that one": bring all of it, structure, styles and behavior, not only the markup.
+- A field, route or data shape that no doc or real answer shows: don't invent it. That it works for another endpoint proves nothing about this one.
 - It works, but it blanks, jumps, waits or calls more than it must: it isn't finished.
 - A limit nobody knows, such as a quota: design for a low one.
 
@@ -27,6 +29,7 @@ Each line is a sign, then what to do instead. Look for the same idea in other fo
 - A new variable to remember what the state already holds: compare with the state.
 - A generic finder or builder for a shape that's fixed and known: read it directly.
 - An option on a shared piece for a single use: solve it at that use.
+- A value that's read, wiped and written back: leave it out of the wipe.
 - A file, type or wrapper for one small thing: put it where it's used.
 - Error handling for something that can't happen: remove it.
 - Something kept from an earlier phase, such as a mock, a flag or a shim: remove it if nothing needs it now.
@@ -43,12 +46,14 @@ Ask where the code belongs, not how many files there are. Sometimes the answer i
 
 ## Do we already have it?
 
-- Search the code, the options of the shared pieces and the installed dependencies before accepting something new. Say what you searched for.
+- Search the code, the options of the shared pieces, the installed dependencies, and the scripts and README of that folder before accepting something new. Say what you searched for.
 - A wrapper replaced with the raw thing: learn what the wrapper does, then fix the problem inside it.
 
 ## What else does it touch?
 
 - A changed signature, default or return value: read every caller.
+- A shared piece fixed for one case: check the cases that already worked too.
+- Something renamed, moved or deleted: search the whole repo for its name, not only imports.
 - A name that gets a second meaning: add a new one next to it.
 - A rewritten block that drops or moves earlier checks: change only the lines that need it.
 - A value that's shown but not saved, or saved in a shape that can't be read back: follow it both ways.
@@ -63,6 +68,9 @@ Ask where the code belongs, not how many files there are. Sometimes the answer i
 - A wait with no end: give it a limit, and say what happens then.
 - A retry: count whether the first try is included, and repeat only what's safe to repeat.
 - An empty list, a missing value or a failed save: follow each one to the screen.
+- Data that's only partly loaded, cached, out of date or still loading when the user acts: follow each case.
+- An action that's pressed twice, held down or used when it makes no sense: one press, one run, and nothing when it has no use.
+- A request nobody asked for, or for data that's already there: remove it. Count what each use costs.
 - Something used but never imported or declared: a passing lint doesn't prove it's there.
 
 ## Did the user ask for it?
@@ -70,6 +78,8 @@ Ask where the code belongs, not how many files there are. Sometimes the answer i
 - A lock, limit, confirmation, message or element nobody asked for: ask first.
 - A wider effect than requested, such as blocking everything instead of one item: limit it to what was asked.
 - A choice about how something looks or where it goes: it's the user's.
+- A visual change: only what they named changes. The rest keeps its content, order and style, and a mockup that leaves something out doesn't approve removing it.
+- Something that can't be done as they asked: say so. Don't put something else in its place.
 
 ## What was left behind?
 
@@ -82,7 +92,7 @@ Ask where the code belongs, not how many files there are. Sometimes the answer i
 - Named constants or enums, not bare numbers.
 - When branches repeat the same call, set what changes in each branch and call it once after them.
 - A key or path built from several values needs a guard for the missing one.
-- An action that waits shows progress, can't be started twice and shows its result.
+- An action that waits shows progress, can't be started twice and shows its result. If you add it to one, check the others in the same panel.
 - A lint warning doesn't block a correct fix.
 
 ## What settles a doubt

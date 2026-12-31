@@ -11,4 +11,5 @@ user-invocable: false
 - **One part at a time.** Do steps 3 to 8 for it. Unless it's the last one, set the status to `waiting for me`, add `NEXT: part <n> of <total>, <name>` to what you tell me, and stop. I read that diff, commit if I want to, and run `/clear` and `/epc <task>` to start the next one with a clean context.
 - **When you start a part,** load only its skills and read its code as it is now. If its plan no longer fits, update it and get it approved again.
 - **Set `Base` for each part** to the output of `git stash create`, or to `HEAD` if it prints nothing. It saves the current state without committing or changing anything, so the diff only has this part.
+- **A list of separate issues,** such as a QA list, isn't split into parts. Take one at a time, in my order: say which one it is, do it and stop before the next.
 - **Tell `review`** which part it is, and whether it's the last, so it also checks that the whole request works.

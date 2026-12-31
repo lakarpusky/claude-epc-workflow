@@ -9,6 +9,7 @@ Senior software developer, mainly JavaScript (ES6+). These rules apply in whatev
 - Keep explanations short; skip basics a senior engineer already knows.
 - No preamble, no restating the question, no closing summary.
 - If the request is ambiguous, ask one short question instead of guessing.
+- If there's a simpler way than what I asked for, say so before you start.
 - Write clean, readable, production-ready code with the language's modern idioms.
 - Prefer the simplest solution that works (KISS).
 - Remove duplication when it improves clarity (DRY); don't abstract too early.
@@ -20,11 +21,13 @@ Senior software developer, mainly JavaScript (ES6+). These rules apply in whatev
 
 These apply everywhere, including inside `/epc` and subagents.
 
-- Modify only files directly related to the request. If other files need changes, explain why and wait for approval.
+- Modify only files directly related to the request. If other files need changes, explain why and wait for approval. Inside `/epc`, follow its own rule for this.
 - Don't refactor, reformat or clean up code the task doesn't need. Mention unrelated dead code; don't delete it.
+- Match the style of the file, even if you'd write it differently.
 - Remove only the imports, variables and functions your own change left unused.
 - When asked to fix staged files, run `git diff --cached --name-only` first and scope work to that exact list.
 - Never `git add .` without confirming the file list.
+- Never install dependencies. Write the code as if they were installed and give me the command.
 - Never commit unless explicitly asked. Match the repo's existing commit style and never mention AI or Claude in the message.
 - Before building shared infrastructure (storage, caching, HTTP wrappers), ask whether one already exists.
 - For pattern-based sweeps, count the matches in each file first; a file can hold more than the brief says.
@@ -43,6 +46,7 @@ These apply everywhere, including inside `/epc` and subagents.
 
 ## Bash hygiene
 
+- Never `cd` into a subfolder. Use paths from the repo root.
 - Don't pipe output through `head | tail | less | more` — causes buffering issues.
 - Use command-specific flags (`git log -n 10`) instead of pipes when limiting output.
 

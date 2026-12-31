@@ -8,8 +8,8 @@ user-invocable: false
 
 Write `plan.md` with my request word for word, and the text of the issue if there is one, never only your version of it. Then:
 
-- **The cause,** for a bug, with the file and line that prove it.
-- **At least two options,** in one or two lines each, and the simplest one that solves the cause recommended. One of them answers this: if the requirement had existed from the start, how would the code look? Leave out any you wouldn't ship. If there's really only one, say why.
+- **The cause,** for a bug, with the file and line that prove it. Follow `Finding the cause`.
+- **At least two options,** in one or two lines each, and the simplest one that solves the cause recommended. One of them answers this: if the requirement had existed from the start, how would the code look? Leave out any you wouldn't ship. If the one you recommend leaves a known problem, look for a version without it first. If there's really only one, say why.
 - **The first five questions of `review-standards`** for that option. Answer them all, but write only what isn't obvious from the rest: the real case that needs each new piece, what you searched for before adding it, and callers outside the files below.
 - **Every file** you'll change, create or delete, and what changes in it.
 - **What can fail** and how you'll verify it, only for what this change can break. For UI, check the loading, empty and error states and the widths, and write the ones that change.
@@ -19,6 +19,18 @@ Write `plan.md` with my request word for word, and the text of the issue if ther
 Then write the steps in `task.md`. A step is one change you can check on its own. If the request is really several tasks in different contexts, load `epc-big-tasks` and split it. A context has its own files, skills and decisions. Many steps or many files for a single result are still one task.
 
 If it's the same change in many files, read each one before you group them. Do one first to prove the approach, then the rest, and list the ones to leave alone and why.
+
+To refactor code that's old or that many things depend on, first list everything it does, with file and line, and mark what others rely on, such as shared state or the order things run in. Leave those parts alone, unless you can show each one still behaves the same.
+
+## Finding the cause
+
+- **It worked before:** run `git log` on the affected files before you read any code.
+- **Something similar works:** compare the broken one with the working one before you form a theory.
+- **Read the whole path,** every effect, handler and caller, also the ones that look too simple to matter. Stay in the layer where the bug is.
+- **I describe something I see on screen:** the answer is in the code. Don't ask me what I mean.
+- **Reading doesn't show it:** don't guess, and don't ask me if you can add logs. Add `console.log` lines with one tag that's easy to search, never `warn` or `debug`, and print the values and config each step depends on. Tell me what to do and what to paste back. Remove them once I confirm the cause. These logs are the only change you can make before the plan is approved.
+- **It broke after your change:** never revert it to find out why without asking me.
+- Don't look inside `node_modules` unless I ask.
 
 ## Who approves it
 

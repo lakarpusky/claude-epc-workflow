@@ -12,7 +12,11 @@
 
 ## Styling
 
-- Take color, spacing, type and radius from the project's tokens or theme, not one-off values.
+- Take color, spacing, type, radius and elevation from the project's tokens or theme, not one-off values. That also makes dark mode almost free.
+- Ant Design 4 themes through Less variables (`modifyVars`, or `theme` in UmiJS 3), not the design tokens of version 5. `ConfigProvider` covers locale, direction and defaults. Prefer them to overriding `.ant-*` classes, which breaks on upgrades.
+- To fix one instance of a shared component, add a class where that instance is rendered. Don't change the component or give it a prop for that.
+- When two components must look the same, let one accept `children`. Don't copy its styles.
+- If a style doesn't show, read the compiled selector before you try another one.
 - Scope styles. Keep specificity flat, without ID selectors or `!important`.
 - Animate `transform` and `opacity`.
 
