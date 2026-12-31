@@ -8,6 +8,8 @@
       "Bash(git cherry-pick:*)",
       "Bash(git reset:*)",
       "Bash(git tag:*)",
+      "Bash(npm run lint:js)",
+      "Bash(npm test:*)",
       "Bash(yarn build:*)",
       "Bash(yarn test:*)",
       "Bash(yarn eslint:*)",
@@ -29,7 +31,15 @@
       "Bash(true)"
     ],
     "deny": [
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(yarn prettier:*)",
+      "Bash(npm run prettier:*)",
+      "Bash(yarn lint:*)",
+      "Bash(npm run lint:*)",
+      "Bash(yarn lint:fix:*)",
+      "Bash(npm run lint:fix:*)",
+      "Bash(yarn lint:style:*)",
+      "Bash(npm run lint:style:*)"
     ],
     "ask": [
       "Bash(git reset *--hard*)",
