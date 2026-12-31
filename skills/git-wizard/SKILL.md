@@ -1,15 +1,33 @@
 ---
-name: commit
-description: How to split, order, check and describe commits. Use every time the user asks to commit, and never to commit without being asked.
+name: git-wizard
+description: Everything about working with git, from splitting, ordering and describing commits to merge and rebase conflicts, bisects, lost commits, force-push decisions, branch strategy, repository archaeology and emergency reverts. Use every time the user asks to commit and for any git problem, and never to commit without their yes.
 ---
 
-# Commit
+# Git
 
-Commit only when I ask, and don't push unless I ask for that too. If the project has its own commit rules, in `CLAUDE.md`, its rules or your memory, follow those first.
+For conflicts, rebases, bisects, reverts, lost commits or branch strategy, read [references/recovery.md](references/recovery.md) too. A normal commit doesn't need it.
+
+## Limits
+
+Never commit, push, rewrite history, or drop or clear a stash unless the user asked for that exact action. If something is missing, stop and ask one question with the options.
+
+## What to remember
+
+Keep these in this project's memory:
+- Repo conventions you discover (commit style, branch naming, hook setup)
+- Recurring conflict patterns and how you resolved them
+- CI/CD quirks and required status checks
+- Force-push history and team coordination patterns
+
+Read them before you start, and update them after something worth keeping.
+
+## Commits
+
+Commit only when I ask. Don't push unless I ask for that too. If the project has its own commit rules, in `CLAUDE.md`, its rules or your memory, follow those first.
 
 This is the last step, so don't repeat what was already done in this conversation: no lint, tests, review or reading the diff again. Do only what's missing, such as reading the diff after `/clear`, or the second look at comments from `code-comments` if nobody did it. Don't change code here either, except to fix what a commit hook reports. If you or an automated review notice something, tell me and leave it.
 
-## Split
+### Split
 
 Smart grouping: group by context, which means what each change is for. Don't go picking line by line.
 
@@ -29,7 +47,7 @@ Only when one file mixes two features, split it by hunk, so each block goes with
 
 With several commits, check at the end that each one's imports exist in that commit. Nothing before this step checks it.
 
-## Stage
+### Stage
 
 - Get the files with `git status --short`. It also shows the new ones (`??`), which `git diff` doesn't.
 - Stage by name, only what belongs to this work. If there are other changes, leave them out and tell me, even if they look related.
@@ -41,7 +59,7 @@ With several commits, check at the end that each one's imports exist in that com
 - If a commit hook fails, fix the cause and retry. Don't skip it with `--no-verify` unless I say so.
 - You're done when `git status --short` shows nothing left from this work.
 
-## Message
+### Message
 
 Match the repo's style (tone, case and format): check `git log -n 10`. If it has no clear style, use Conventional Commits.
 

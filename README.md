@@ -77,9 +77,9 @@ Run `/epc orders-filter` to continue after `/clear`, or to start from a `task.md
 | Type | Items |
 |---|---|
 | Frontend skills | `javascript`, `react-ui`, `testing`, `pwa`, `connect-to-hooks`, `e2e-ci` |
-| General skills | `review-standards` (how to judge a solution), `code-comments`, `commit` (how to split and describe commits) |
+| General skills | `review-standards` (how to judge a solution), `code-comments`, `git-wizard` (commits, conflicts, bisects and recovery) |
 | Only for `/epc` | `epc-plan`, `epc-big-tasks` |
-| Agents | `review` checks the plan and does the final PR review, `Explore` searches, `git-wizard` recovers, `e2e-pilot` writes Playwright specs |
+| Agents | `review` checks the plan and does the final PR review, `Explore` searches, `e2e-pilot` writes Playwright specs |
 | Commands | `/epc`, `/analyze-codebase` (fills in `CLAUDE.md`), `/debt-audit`, `/ruminate` |
 | Hook | Lints each JS or TS file after an edit |
 

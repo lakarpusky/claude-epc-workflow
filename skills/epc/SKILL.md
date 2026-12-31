@@ -14,7 +14,7 @@ The first word may be a mode. Default to `standard`.
 - **quick**: the fix is clear: you've read the line and the change stays in that one place. No `plan.md` and no `review`. If it turns out bigger, switch to `standard` and tell me.
 - **standard**: all steps.
 - **architect**: add to each option what it costs to build, to change later and to undo. I choose.
-- **emergency**: production is broken. Propose the revert first, then investigate. I approve.
+- **emergency**: production is broken. Load `git-wizard`, propose the revert first, then investigate. I approve.
 
 ## What you tell me
 
@@ -92,7 +92,7 @@ Use AskUserQuestion, one question at a time, with the options from `DECIDE`. If 
 - If I ask you to undo something, remove only your own edits, by hand. Never use `git checkout`, `restore`, `stash` or `reset`: they take other work with them.
 - If I say it works, or move on to something else, it's tested. Write it down and don't ask me to test it again.
 
-Commit only when I ask, from this conversation and with the `commit` skill, and don't offer to. Use `git-wizard` for conflicts, bisects and recovery.
+Load `git-wizard` for anything with git: commits, conflicts, bisects, lost commits or a revert. Never commit without my yes, and don't offer to.
 
 ## Task files
 
