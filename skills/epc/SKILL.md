@@ -37,6 +37,13 @@ AFFECTS: <file:line>: <what else behaves differently now because it uses what yo
 FOUND: <file:line>: <a bug that was already there, proven in the code, that you didn't touch>
 ```
 
+Then ask me to commit, as step 9 says:
+
+```
+COMMIT:
+1. <message>: <number of files>
+```
+
 - Tell me only what the diff can't show me. Checks that passed, the approval from `review`, the cause of a bug, how to test it and what I asked for stay in the task files.
 - A question only I can answer goes in `DECIDE`, at the end too.
 - `FOUND` isn't for suggestions, or for a bug the project already lists in its known issues. Check that list only when you're about to report one.
@@ -75,6 +82,11 @@ FOUND: <file:line>: <a bug that was already there, proven in the code, that you 
    - **Come to me** if you disagree with the solution or with what my request means, if the same number comes back, or if the third round still has a `B`. Set the status to `waiting for me` and use `DECIDE`, with the solution from `review` as A and yours as B, without recommending one.
 7. **Run the whole test suite once,** in every mode. If something fails because of your change, fix the code, not the test, rerun what failed, then do one last full run. If it still fails, or it isn't from your change, put it under `RISK`.
 8. **Report** what `What you tell me` lists for finished code. Don't mention the findings from `review`: I read the diff first, and they're in `review.md`. Under `RISK`, say it if the change touches auth, stored data or widely shared code, so I run `/code-review`.
+9. **Ask me to commit.** Getting here means everything went well, so don't wait for me to say it. Load `git-wizard`, decide the groups and show them under `COMMIT`. Ask with two options: `Commit` or `Not yet`.
+
+   - **`Commit`:** make exactly those commits. It also means I tested it. Then say only which ones you made.
+   - **`Not yet`:** wait. If I tell you what's wrong, fix it, check it again and ask me again.
+   - **Don't ask** while a check fails because of this change, or a `DECIDE` has no answer.
 
 These steps decide how the work runs. Skills add knowledge to them, so put anything a skill wants stated into the plan and the report.
 
@@ -92,7 +104,7 @@ Use AskUserQuestion, one question at a time, with the options from `DECIDE`. If 
 - If I ask you to undo something, remove only your own edits, by hand. Never use `git checkout`, `restore`, `stash` or `reset`: they take other work with them.
 - If I say it works, or move on to something else, it's tested. Write it down and don't ask me to test it again.
 
-Load `git-wizard` for anything with git: commits, conflicts, bisects, lost commits or a revert. Never commit without my yes, and don't offer to.
+Load `git-wizard` for anything with git: commits, conflicts, bisects, lost commits or a revert. Never commit without my yes, and offer it only in step 9.
 
 ## Task files
 
@@ -100,7 +112,7 @@ Keep the state of the work in files, not in the conversation, in `tasks/<short-t
 
 ```md
 # <task>
-Status: in progress | waiting for me | code done | tested by me
+Status: in progress | waiting for me | code done | tested by me | committed
 Plan approved by: me | review | nobody yet
 Skills: <each one you loaded, without the epc- ones>
 Base: <commit the work started from>

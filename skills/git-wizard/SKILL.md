@@ -23,7 +23,7 @@ Read them before you start, and update them after something worth keeping.
 
 ## Commits
 
-Commit only when I ask. Don't push unless I ask for that too. If the project has its own commit rules, in `CLAUDE.md`, its rules or your memory, follow those first.
+Commit only when I ask, or when I confirm it at the end of `/epc`. Don't push unless I ask for that too. If the project has its own commit rules, in `CLAUDE.md`, its rules or your memory, follow those first.
 
 This is the last step, so don't repeat what was already done in this conversation: no lint, tests, review or reading the diff again. Do only what's missing, such as reading the diff after `/clear`, or the second look at comments from `code-comments` if nobody did it. Don't change code here either, except to fix what a commit hook reports. If you or an automated review notice something, tell me and leave it.
 

@@ -6,12 +6,13 @@ Explore, plan, code and verify changes in Claude Code. Nothing is coded until th
 
 1. **Explore:** loads the matching skills and reads the code.
 2. **Plan:** compares options and recommends one. `review` checks it against your request and the code. You get only what your words, the project's rules and its code don't answer.
-3. **Code, check, review:** `/epc` fixes what `review` finds, three rounds at most. If they disagree, you decide.
+3. **Code, check, review:** `/epc` fixes what `review` finds, three rounds at most. When `review` approves, `/epc` runs all the tests. If they disagree, you decide.
 4. **Report:** only what the diff can't show you: what it decided, the risks, what else is affected and bugs it found.
+5. **Commit:** groups the changes by what they're for, shows you the messages and asks. You read the diff and confirm, or say what's wrong and it fixes it and asks again.
 
-It never opens a browser, runs E2E specs or installs dependencies. It writes tests only when you ask. When you've read the diff, say "commit" and it groups the changes by what they're for.
+It never opens a browser, runs E2E specs or installs dependencies. It writes tests only when you ask, and never commits without your yes.
 
-> **Work in progress:** auto-commit. If a task gets to the end and everything went well, `/epc` will commit it by itself, with nothing left for you to check. For now, it waits for you.
+> **Work in progress:** auto-commit. When a task ends with nothing to report, `/epc` will commit it by itself, with nothing left for you to check. For now, it asks you first.
 
 ## Install
 
@@ -51,13 +52,13 @@ The rest of the settings are only a reference. [COMPANIONS.md](./COMPANIONS.md) 
 
 ### How it runs
 
-![How a task runs: you type /epc and the issue, /epc explores, plans, codes and verifies, the review agent checks the plan and the code, and you read the diff at the end](./docs/workflow.svg)
+![How a task runs: you type /epc and the issue, /epc explores, plans, codes and verifies, the review agent checks the plan and the code, and when it approves, /epc runs all the tests and asks you to confirm the commit](./docs/workflow.svg)
 
 You only act in the green boxes. `quick` skips `review`, and `architect` and `emergency` always stop at `DECIDE`.
 
 ### Big tasks
 
-A request that holds several tasks in different contexts is split into parts. Each one works on its own, gets its own review and waits for you to read the diff. Then run `/clear` and `/epc <task>` to start the next one with a clean context.
+A request that holds several tasks in different contexts is split into parts. Each one works on its own, gets its own review and commit, and waits for you to read the diff. Then run `/clear` and `/epc <task>` to start the next one with a clean context.
 
 ### Task files
 
