@@ -8,7 +8,7 @@ Give Claude Code a task and get back a commit you can trust.
 
 > Built for `/model sonnet` and `/effort high` on a Pro plan.
 
-![How a task runs: you type /epc and the issue, /epc explores, plans, codes and verifies, the review agent checks the plan and the code, and when it approves, /epc runs all the tests and asks you to confirm the commit](./docs/workflow.svg)
+![How a task runs: you type /epc and the task, /epc explores, plans, codes and verifies, the review agent checks the plan and the code, and when it approves, /epc runs all the tests and asks you to confirm the commit](./docs/workflow.svg)
 
 You only act in the green boxes.
 
