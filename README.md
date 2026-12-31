@@ -58,6 +58,8 @@ Run `/epc orders-filter` to continue after `/clear`, or to start from a `task.md
 | Commands | `/epc`, `/analyze-codebase` (fills in `CLAUDE.md`), `/debt-audit` |
 | Hook | Lints each JS or TS file after an edit |
 
+Built for Claude Sonnet on a Pro plan. The agents run on Sonnet, and `Explore` on Haiku, to save usage. To use another model, change `model:` in each agent.
+
 For another language, add `skills/<language>/SKILL.md`. Without one, `/epc` follows the project's `CLAUDE.md` and code.
 
 ## Why not a team of agents
