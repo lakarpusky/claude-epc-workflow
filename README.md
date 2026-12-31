@@ -57,7 +57,10 @@ These two are up to you, because it never touches them:
 - **Big tasks:** if a request holds several tasks in different contexts, it's split into parts, each with its own review and commit.
 - **Continue later:** the plan and the state are saved in `tasks/<name>/`. Run `/clear`, then `/epc <name>`. You can also start from a `task.md` you wrote.
 
-> Add `tasks/` to `.git/info/exclude` to keep it out of git.
+Keep `tasks/` out of git:
+
+- **`.gitignore`** in your own repo, so it works in every clone.
+- **`.git/info/exclude`** in a shared repo, so it stays only on your machine.
 
 ## What's included
 
