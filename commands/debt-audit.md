@@ -33,13 +33,13 @@ git log --since="90 days ago" -i --grep="fix" --grep="hotfix" --format= --name-o
 
 - **Code quality**: files over 1000 lines, deep nesting, long functions, duplicated logic, `TODO`, `FIXME` and `HACK`
 - **Tests**: critical paths without tests, skipped or flaky tests, coverage if the project already measures it
-- **Dependencies**: known vulnerabilities, deprecated or unused packages, major versions behind
+- **Dependencies**: known vulnerabilities (`npm audit` or the stack's equivalent), deprecated or unused packages, major versions behind
 - **Design**: circular imports, files with many imports, components doing several jobs, the same problem solved in different ways
 - **Documentation**: outdated README, commented-out code, unexplained workarounds
 - **Infrastructure**: outdated runtimes, missing CI checks, scattered environment config
 - **Performance**: heavy imports, unbounded caches, repeated requests, large lists without virtualization
 
-Open the file before you report it. Mark anything you couldn't confirm as "needs verification".
+Open the file before you report it. If it looks like a deliberate shortcut, say so: it may be worth keeping. Mark anything you couldn't confirm as "needs verification".
 
 ## 4. Severity
 

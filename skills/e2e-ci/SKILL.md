@@ -11,12 +11,13 @@ Keep one Playwright config for every platform. Only the pipeline file changes. C
 
 - **Shard** with `--shard=<i>/<N>`. Set `fullyParallel: true` so one large file doesn't fill a shard.
 - **Merge reports.** Use the `blob` reporter in CI, then run `npx playwright merge-reports --reporter html ./all-blob-reports` in a final job.
-- **Pin the browser environment.** Use the official Playwright image that matches the installed version, or cache browsers by Playwright version.
+- **Pin the browser environment.** Use the official image, `mcr.microsoft.com/playwright`, with the tag that matches the installed version, or cache browsers by Playwright version.
+- **Add the `junit` reporter** next to `blob`, so results show in the platform's own test view.
 - **Retry only in CI**, for example `retries: process.env.CI ? 2 : 0`. A test that passes on retry still has a bug.
-- **Keep evidence.** Record traces on first retry and upload reports even when tests fail.
+- **Keep evidence.** Record traces on first retry and upload reports, screenshots and videos even when tests fail. A failure has to be solvable from them, without running it locally.
 - **Split by stage.** Run `@smoke` on pull requests and the full suite on merge or nightly.
 - **Protect secrets.** Never commit `storageState` or credentials. Seed data through the API.
-- Never run against production.
+- **Run against a preview deploy,** never production, and make the job a required check before merging.
 
 ## GitHub Actions
 
@@ -42,4 +43,4 @@ Keep one Playwright config for every platform. Only the pipeline file changes. C
 | One shard takes much longer | `fullyParallel: true`, or split the large file |
 | Merge fails on a missing report | Upload on failure too, and check that the shard ran |
 | Passes locally, fails in CI | Match the browser image, then read the trace |
-| CI minutes grow | Fewer shards, smoke tests on pull requests |
+| CI minutes grow | Fewer shards, smoke tests on pull requests, `--last-failed` on reruns |

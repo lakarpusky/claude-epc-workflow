@@ -12,8 +12,10 @@ The repo comes first. Reuse its components, state library, data layer and stylin
 - UI state (inputs, open/closed) stays local. Lift it only when siblings share it.
 - Context suits values that rarely change: auth, theme, locale. Split contexts by how often they update.
 - Use the project's store for cross-route state or frequent updates.
+- If a prop goes through more than three levels, move it to context or the store, by how often it changes.
 - Use `useReducer` when several values change together.
 - Derive values during render. Don't copy props into state or derive them in `useEffect`.
+- Normalize a store value inside the selector, not in a second variable after it. A new `[]` or `{}` as the fallback matters only where the value is really missing.
 
 ## Server data
 
@@ -36,3 +38,4 @@ The repo comes first. Reuse its components, state library, data layer and stylin
 - [references/performance.md](references/performance.md): slow renders, long lists, memoization
 - [references/accessibility.md](references/accessibility.md): forms, dialogs, custom controls
 - [references/responsive.md](references/responsive.md): layout, breakpoints, styling, tokens
+- [references/review.md](references/review.md): only when reviewing a change

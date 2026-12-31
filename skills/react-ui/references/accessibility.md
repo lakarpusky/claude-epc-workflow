@@ -13,4 +13,4 @@ Target WCAG 2.1 AA.
 - Never show state by color alone.
 - Honor `prefers-reduced-motion`.
 
-Automated tools catch only part of this. Say which keyboard and screen reader checks are left for the user.
+Automated tools such as axe catch only part of this. Say which keyboard and screen reader checks are left for the user.

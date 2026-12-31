@@ -35,9 +35,11 @@ rg -l "umi-request|axios|fetch\(|useQuery|useSWR|useRequest" src
 ```bash
 rg -c "" src -g '*.{js,jsx,ts,tsx}' | sort -t: -k2 -rn | awk -F: '$2 > 400'
 git log --since="90 days ago" --format= --name-only -- src | sort | uniq -c | sort -rn | awk '$1 >= 5'
+rg -l "login|logout|token|session|payment|checkout" src
+rg -oIN "from ['\"][^'\"]+['\"]" src -g '*.{js,jsx,ts,tsx}' | sort | uniq -c | sort -rn | awk '$1 >= 10'
 ```
 
-Large files that change often are the riskiest. Read the top few before you describe them.
+Large files that change often are the riskiest, along with the ones many others import and the ones that handle sign-in or payments. Read the top few before you describe them.
 
 ## 4. Tests
 

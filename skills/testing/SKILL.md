@@ -19,14 +19,15 @@ Test what the user sees and does, not how the code is built.
 - Mostly integration tests: a component with its real logic and providers, mocked at the network.
 - Unit tests for pure functions, complex rules and edge cases.
 - Loading, empty, error and success for each async view.
-- For a bug, write the failing test first, then fix the code.
+- For a bug, write the failing test first, then fix the code. Do the same for new behavior if the user asks for TDD.
+- Accessibility with `jest-axe`, if the project has it. It finds only part of the problems.
 
 ## Writing tests
 
 - Query by role, label or text. Use a test id only when nothing else works.
 - Use `userEvent` over `fireEvent`. In version 14, call `userEvent.setup()` first.
 - Use `findBy*` for anything that appears later. Never wait a fixed time.
-- Mock the network with MSW if the project uses it. Otherwise follow the project's existing approach.
+- Mock the network with MSW if the project uses it, and reset its handlers after each test. Version 2 uses `http` and `HttpResponse`; version 1 uses `rest`. Otherwise follow the project's existing approach.
 - Don't mock internal modules when a provider or network mock would do.
 - Use snapshots only for small static output.
 - Keep test files focused, around 300 lines at most.
@@ -58,7 +59,7 @@ Keep the failing test. Report where it is, what you expected and what happened. 
 
 1. Run the test alone and with `--runInBand`, then compare.
 2. Look for fixed waits, shared state, real timers and real network calls.
-3. Fix the cause. Retries only hide it.
+3. Fix the cause: `findBy*` for what appears later, `jest.useFakeTimers()` for timers, handlers reset between tests, and `--detectOpenHandles` to find what never closes. Retries only hide it.
 4. If you can't fix it in reasonable time, ask before removing or skipping it.
 
 ## Report

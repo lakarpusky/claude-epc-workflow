@@ -9,4 +9,4 @@ Confirm each point for the iOS versions you support. This area changes often.
 - Stored data can be removed after a period without use.
 - Web push works only in installed apps, from iOS 16.4.
 - Don't rely on Background Sync. Replay the queue when the app next opens.
-- Detect features, not user agents: `'serviceWorker' in navigator`, `@supports`.
+- Don't rely on Share Target or app badges without checking.

@@ -13,6 +13,9 @@ Browser support changes between releases, above all on iOS. Check MDN, web.dev o
 - Target browsers, and whether iOS Safari is one of them
 - What must work offline, and what needs the server
 - Build tool, because it generates the precache list
+- Single-page app or server-rendered, because it changes what can be cached
+
+Detect features (`'serviceWorker' in navigator`, `@supports`), never the user agent. For each feature, say what works and what's lost on Android, iOS and desktop.
 
 ## Caching
 
@@ -36,14 +39,14 @@ Browser support changes between releases, above all on iOS. Check MDN, web.dev o
 
 ## Manifest
 
-Include `id`, `name`, `short_name`, `start_url`, `scope`, `display`, theme and background colors, 192px and 512px icons, and a maskable icon.
+Include `id`, `name`, `short_name`, `start_url`, `scope`, `display`, theme and background colors, 192px and 512px icons, and a maskable icon. `description` and `screenshots` give Android a richer install dialog. Add `shortcuts` or `share_target` only if the app needs them.
 
 Chrome's menu install doesn't need a service worker, but its install prompt still needed a `fetch` handler when Chrome last documented this in December 2023. Check again before relying on it.
 
 ## Storage
 
 - Cache API for network responses, IndexedDB for app data.
-- Request persistence with `navigator.storage.persist()`, and still expect data to be removed.
+- Request persistence with `navigator.storage.persist()`, and still expect data to be removed. Check the space left with `navigator.storage.estimate()`.
 
 ## Verify
 
