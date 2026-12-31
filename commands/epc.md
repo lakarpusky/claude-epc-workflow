@@ -8,7 +8,7 @@ Task: $ARGUMENTS
 
 The first word may be a mode. Default to `standard`.
 
-- **quick**: the fix is already clear. Skip step 6. In step 2, write only `task.md`, with the request, the assumptions and the file list at the top.
+- **quick**: the fix is already clear. Skip step 6, and instead check your own diff, new files included, against every skill in `Skills` and every comment you added. In step 2, write only `task.md`, with the request, the assumptions and the file list at the top.
 - **standard**: all steps.
 - **architect**: in step 2, compare 2–3 options with their trade-offs and wait for my choice.
 - **emergency**: production is broken. Propose the revert first, then investigate.
@@ -27,12 +27,16 @@ The first word may be a mode. Default to `standard`.
 
    **Build only what the plan lists.** Stop and ask me before you touch or create a file that isn't on the list, add shared state, or handle a case that isn't in the plan, however small it is. Telling me afterwards doesn't count.
 4. **Test.** Cover the changed behavior with unit or integration tests. Until step 7, run only the related ones: those you wrote or changed, and the existing ones for the files you changed. Pass their paths or names to the runner. If I ask for e2e specs, give that part to `e2e-pilot` after the code is done.
-5. **Verify.** First compare the files you changed (`git status`) with the plan's list. If one isn't on it, stop and ask me before going on. Then read your diff, new files included, and check it against the rules of every skill in `Skills`, one skill at a time. Fix what breaks a rule. With `code-comments`, check every comment you added or changed. Leave older code and comments alone. After that, run the lint, typecheck or compile commands from the project's `CLAUDE.md`, or from its manifest if it lists none. Check what a script does first, and skip any that rewrites files. Don't open a browser, run e2e specs or start an interactive program.
-6. **Review.** Run `/code-review` on the diff. Fix correctness findings, then repeat step 5 and the related tests once.
+5. **Verify.** First compare the files you changed (`git status`) with the plan's list. If one isn't on it, stop and ask me before going on. Then run the lint, typecheck or compile commands from the project's `CLAUDE.md`, or from its manifest if it lists none. Check what a script does first, and skip any that rewrites files. Don't open a browser, run e2e specs or start an interactive program.
+6. **Review.** You wrote this, so someone else checks it. Save the diff of your files since `Base` to `changes.diff` in the task folder. Give the `reviewer` agent its path, the plan's path, the new files that git doesn't track yet, and the list in `Skills`. Don't explain or defend your solution. Wait for its report before you go on.
+
+   Fix what's under `MUST FIX`. Ask me about anything under `OUTSIDE THE PLAN`, any fix that needs more than the plan allows, and any finding you disagree with. Then repeat step 5 and the related tests once. Don't run the reviewer again unless I ask.
 7. **Run the whole test suite once,** in every mode. If something fails because of your change, fix it, rerun only the tests that failed, then do one last full run. If it still fails, or the failure isn't from your change, don't keep trying: report it.
 8. **Report.** Read `task.md` again and summarize it in a few lines:
    - each check you ran and its result, with output only for failures
+   - the reviewer's verdict, what you fixed and what's still open
    - what you skipped or didn't check, and why
+   - if the change touches auth, stored data or widely shared code, that `/code-review` is worth running too
    - for web UI changes, what I should look at in 375, 768 and 1280px
    - for terminal or other apps, the command to run and what I should try
    - for e2e specs you wrote, the exact command to run them
@@ -50,6 +54,7 @@ Keep the state of the work in files, not in the conversation. Each task gets a f
 # <task>
 Status: in progress | waiting for me | done
 Skills: <each skill you loaded>
+Base: <commit the work started from>
 Next: <the one thing to do next>
 
 ## Steps
@@ -61,7 +66,7 @@ Next: <the one thing to do next>
 ## Checks
 - `<command>`: pass
 - files changed match the plan: <yes, or which don't>
-- diff against `<skill>`: <ok, or what you fixed>
+- reviewer: <verdict, what you fixed>
 - comments in the diff: <kept, fixed, removed>
 
 ## Skipped
