@@ -64,14 +64,25 @@ Keep `tasks/` out of git:
 
 ## What's included
 
-| Type | Items |
-|---|---|
-| Frontend skills | `javascript`, `react-ui`, `testing`, `pwa`, `connect-to-hooks`, `e2e-ci` |
-| General skills | `review-standards` (how to judge a solution), `code-comments`, `git-wizard` (commits, conflicts and recovery) |
-| Only for `/epc` | `epc-plan`, `epc-big-tasks` |
-| Agents | `review`, `Explore` (searches), `e2e-pilot` (writes Playwright specs) |
-| Commands | `/epc`, `/analyze-codebase` (fills in `CLAUDE.md`), `/debt-audit`, `/ruminate` |
-| Hook | Lints each JS or TS file after an edit |
+**You run them:**
+
+- [`/epc`](./skills/epc/SKILL.md): the whole workflow
+- [`/analyze-codebase`](./commands/analyze-codebase.md): fills in a project's `CLAUDE.md`
+- [`/debt-audit`](./commands/debt-audit.md): a technical debt report, by priority
+- [`/ruminate`](./skills/ruminate/SKILL.md): rules from the corrections you repeat
+
+**They load when needed:**
+
+- **Frontend:** [`javascript`](./skills/javascript/SKILL.md), [`react-ui`](./skills/react-ui/SKILL.md), [`testing`](./skills/testing/SKILL.md), [`pwa`](./skills/pwa/SKILL.md), [`e2e-ci`](./skills/e2e-ci/SKILL.md) (Playwright in CI), [`connect-to-hooks`](./skills/connect-to-hooks/SKILL.md) (from `connect()` to Redux hooks)
+- **Any project:** [`review-standards`](./skills/review-standards/SKILL.md) (how to judge a solution), [`code-comments`](./skills/code-comments/SKILL.md), [`git-wizard`](./skills/git-wizard/SKILL.md) (commits, conflicts and recovery)
+
+**They work apart, as agents:**
+
+- [`review`](./agents/review.md): checks the plan and the code
+- [`Explore`](./agents/explore.md): searches the code
+- [`e2e-pilot`](./agents/e2e-pilot.md): writes Playwright specs
+
+A [hook](./hooks/lint-edited.sh) also lints each JS or TS file after an edit.
 
 ## Make it yours
 
