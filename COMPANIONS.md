@@ -9,17 +9,17 @@ Two optional files that work with or without `/epc`.
 
 ## Personal defaults
 
-If you don't have a `~/.claude/CLAUDE.md` yet:
+If you don't have a `~/.claude/CLAUDE.md` yet, run this from the repo folder:
 
 ```bash
-cp /tmp/claude-epc/CLAUDE.md ~/.claude/CLAUDE.md
+cp CLAUDE.md ~/.claude/CLAUDE.md
 ```
 
 If you do, copy only the lines you want. Keep the file under 200 lines, as [Anthropic's docs](https://code.claude.com/docs/en/memory) recommend. For each line, ask: "Would removing this cause Claude to make mistakes?"
 
 ## Project template
 
-The [install steps](./README.md#install) copy the template to `~/.claude/templates/`. In a new project, run `/analyze-codebase`: it reads the code, fills in the template and leaves out what Claude can learn by itself.
+[`install.sh`](./README.md#install) copies the template to `~/.claude/templates/`. In a new project, run `/analyze-codebase`: it reads the code, fills in the template and leaves out what Claude can learn by itself.
 
 To fill it in by hand instead:
 

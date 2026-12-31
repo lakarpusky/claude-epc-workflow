@@ -16,17 +16,19 @@ It never opens a browser or runs E2E specs, and commits only when you ask.
 > Needs `jq` and `ripgrep`.
 
 ```bash
-git clone https://github.com/lakarpusky/claude-epc-workflow.git /tmp/claude-epc
-mkdir -p ~/.claude/{agents,commands,hooks,skills,templates}
-cp /tmp/claude-epc/agents/*.md ~/.claude/agents/
-cp /tmp/claude-epc/commands/*.md ~/.claude/commands/
-cp -R /tmp/claude-epc/skills/. ~/.claude/skills/
-cp /tmp/claude-epc/templates/*.md ~/.claude/templates/
-cp /tmp/claude-epc/hooks/lint-edited.sh ~/.claude/hooks/
-chmod +x ~/.claude/hooks/lint-edited.sh
+git clone https://github.com/lakarpusky/claude-epc-workflow.git
+cd claude-epc-workflow && ./install.sh
 ```
 
-> Then copy the `PostToolUse` block from `settings.json` into yours, or the hook won't run.
+It copies everything into `~/.claude`, backs up what it replaces, and leaves your settings and `CLAUDE.md` alone.
+
+> Then copy the `PostToolUse` block from `settings.json` into yours, or the lint hook won't run.
+
+To update, or to upgrade from v1:
+
+```bash
+git pull && ./install.sh
+```
 
 The rest of the settings are only a reference. [COMPANIONS.md](./COMPANIONS.md) covers the optional `CLAUDE.md` files.
 
@@ -85,13 +87,6 @@ v1 passed each task between specialist agents. Now one conversation writes the c
 | Agents are too kind to their own work | [Anthropic](https://www.anthropic.com/engineering/harness-design-long-running-apps) |
 
 Teams still fit parallel research and large mechanical changes. v1 and this version weren't compared directly.
-
-## Upgrading from v1
-
-```bash
-rm ~/.claude/agents/{react-virtuoso,javascript-specialist,test-sentinel,pwa-architect}.md
-rm ~/.claude/hooks/verify-frontend.sh
-```
 
 ## Credits
 
