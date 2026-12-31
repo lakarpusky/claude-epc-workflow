@@ -8,7 +8,7 @@ Explore, plan, code and verify changes in Claude Code. Nothing is coded until yo
 
 1. **Explore:** loads the matching skills and reads the code.
 2. **Plan:** writes it to files and stops for your review.
-3. **Code, test, verify, review:** tracks each step in those files. A separate agent does the review.
+3. **Code, test, verify, review:** tracks each step in those files.
 4. **Report:** a short summary, including what it skipped.
 
 It never opens a browser or runs E2E specs, and commits only when you ask.
@@ -43,19 +43,17 @@ For another language, add `skills/<language>/SKILL.md`. Without one, `/epc` foll
 
 ## Why not a team of agents
 
-v1 was an orchestrator that passed each task between specialist agents. Now one conversation does the coding, skills add the knowledge, and agents only do work that stands alone.
+v1 passed each task between specialist agents. Now one conversation writes the code and a separate agent reviews it.
 
 | Finding | Source |
 |---|---|
-| Planning, coding and testing share context, so they belong in the main conversation | [Claude Code docs](https://code.claude.com/docs/en/sub-agents) |
-| Teams with separate agents for planning, coding and review lost context at each handoff. Multi-agent setups typically use 3 to 10 times more tokens | [Anthropic](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them) |
-| Agent teams scored 81% better on a task that splits in parallel, and 39 to 70% worse on a sequential one | [Google Research](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/) |
-| On coding, Claude Sonnet 4.5 solved 75% alone and 55 to 70% as a team. With only 20 tasks, that's a hint, not proof | [Same study, appendix](https://arxiv.org/html/2512.08296v3) |
-| Agents are too kind to their own work. A separate reviewer is easier to make strict | [Anthropic](https://www.anthropic.com/engineering/harness-design-long-running-apps) |
+| Planning, coding and testing belong in one conversation | [Claude Code docs](https://code.claude.com/docs/en/sub-agents) |
+| Agents lose context at each handoff and use 3–10× more tokens | [Anthropic](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them) |
+| Teams win on parallel tasks (+81%) and lose on sequential ones (−39 to −70%) | [Google Research](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/) |
+| Coding: Claude Sonnet 4.5 solved 75% alone, 55–70% as a team (20 tasks, so only a hint) | [Same study](https://arxiv.org/html/2512.08296v3) |
+| Agents are too kind to their own work | [Anthropic](https://www.anthropic.com/engineering/harness-design-long-running-apps) |
 
-The last one is why `reviewer` exists: it gets the plan and the diff, but not the author's reasoning.
-
-Agent teams still make sense for parallel research, bugs with several possible causes and large mechanical changes. v1 and the current version haven't been measured against each other.
+Teams still fit parallel research and large mechanical changes. v1 and this version weren't compared directly.
 
 ## Install
 
@@ -72,9 +70,9 @@ cp /tmp/claude-epc/hooks/lint-edited.sh ~/.claude/hooks/
 chmod +x ~/.claude/hooks/lint-edited.sh
 ```
 
-Then copy the `PostToolUse` block from `settings.json` into yours, or the hook won't run. Use the rest of both settings files as a reference. [COMPANIONS.md](./COMPANIONS.md) covers the optional `CLAUDE.md` files.
+Then copy the `PostToolUse` block from `settings.json` into yours, or the hook won't run. The rest is only a reference. [COMPANIONS.md](./COMPANIONS.md) covers the optional `CLAUDE.md` files.
 
-**From v1:** delete `react-virtuoso`, `javascript-specialist`, `test-sentinel` and `pwa-architect` from `~/.claude/agents/`, and `verify-frontend.sh` from `~/.claude/hooks/`. They were replaced.
+**From v1:** delete `react-virtuoso`, `javascript-specialist`, `test-sentinel` and `pwa-architect` from `~/.claude/agents/`, and `verify-frontend.sh` from `~/.claude/hooks/`.
 
 ## Credits
 
