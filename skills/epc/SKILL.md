@@ -92,7 +92,7 @@ Use AskUserQuestion, one question at a time, with the options from `DECIDE`. If 
 - If I ask you to undo something, remove only your own edits, by hand. Never use `git checkout`, `restore`, `stash` or `reset`: they take other work with them.
 - If I say it works, or move on to something else, it's tested. Write it down and don't ask me to test it again.
 
-Commit only when I ask, from this conversation, and don't offer to. Use `git-wizard` for conflicts, bisects and recovery.
+Commit only when I ask, from this conversation and with the `commit` skill, and don't offer to. Use `git-wizard` for conflicts, bisects and recovery.
 
 ## Task files
 

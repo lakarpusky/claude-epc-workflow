@@ -9,7 +9,9 @@ Explore, plan, code and verify changes in Claude Code. Nothing is coded until th
 3. **Code, check, review:** `/epc` fixes what `review` finds, three rounds at most. If they disagree, you decide.
 4. **Report:** only what the diff can't show you: what it decided, the risks, what else is affected and bugs it found.
 
-It never opens a browser or runs E2E specs. It writes tests and commits only when you ask.
+It never opens a browser, runs E2E specs or installs dependencies. It writes tests only when you ask. When you've read the diff, say "commit" and it groups the changes by what they're for.
+
+> **Work in progress:** auto-commit. If a task gets to the end and everything went well, `/epc` will commit it by itself, with nothing left for you to check. For now, it waits for you.
 
 ## Install
 
@@ -75,7 +77,7 @@ Run `/epc orders-filter` to continue after `/clear`, or to start from a `task.md
 | Type | Items |
 |---|---|
 | Frontend skills | `javascript`, `react-ui`, `testing`, `pwa`, `connect-to-hooks`, `e2e-ci` |
-| General skills | `review-standards` (how to judge a solution), `code-comments` |
+| General skills | `review-standards` (how to judge a solution), `code-comments`, `commit` (how to split and describe commits) |
 | Only for `/epc` | `epc-plan`, `epc-big-tasks` |
 | Agents | `review` checks the plan and does the final PR review, `Explore` searches, `git-wizard` recovers, `e2e-pilot` writes Playwright specs |
 | Commands | `/epc`, `/analyze-codebase` (fills in `CLAUDE.md`), `/debt-audit`, `/ruminate` |
