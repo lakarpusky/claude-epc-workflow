@@ -2,16 +2,35 @@
 
 Explore, plan, code and verify changes in Claude Code. Nothing is coded until you approve the plan.
 
-```
-/epc [mode] [task]
-```
-
 1. **Explore:** loads the matching skills and reads the code.
 2. **Plan:** writes it to files and stops for your review.
 3. **Code, test, verify, review:** tracks each step in those files.
 4. **Report:** a short summary, including what it skipped.
 
 It never opens a browser or runs E2E specs, and commits only when you ask.
+
+## Install
+
+Needs `jq` and `ripgrep`.
+
+```bash
+git clone https://github.com/lakarpusky/claude-epc-workflow.git /tmp/claude-epc
+mkdir -p ~/.claude/{agents,commands,hooks,skills,templates}
+cp /tmp/claude-epc/agents/*.md ~/.claude/agents/
+cp /tmp/claude-epc/commands/*.md ~/.claude/commands/
+cp -R /tmp/claude-epc/skills/. ~/.claude/skills/
+cp /tmp/claude-epc/templates/*.md ~/.claude/templates/
+cp /tmp/claude-epc/hooks/lint-edited.sh ~/.claude/hooks/
+chmod +x ~/.claude/hooks/lint-edited.sh
+```
+
+Then copy the `PostToolUse` block from `settings.json` into yours, or the hook won't run. The rest is only a reference. [COMPANIONS.md](./COMPANIONS.md) covers the optional `CLAUDE.md` files.
+
+## Use
+
+```
+/epc [mode] [task]
+```
 
 | Mode | Use when |
 |---|---|
@@ -20,7 +39,7 @@ It never opens a browser or runs E2E specs, and commits only when you ask.
 | `architect` | You want to compare options first |
 | `emergency` | Production is broken |
 
-## Task files
+### Task files
 
 ```
 tasks/orders-filter/
@@ -55,24 +74,9 @@ v1 passed each task between specialist agents. Now one conversation writes the c
 
 Teams still fit parallel research and large mechanical changes. v1 and this version weren't compared directly.
 
-## Install
+## Upgrading from v1
 
-Needs `jq` and `ripgrep`.
-
-```bash
-git clone https://github.com/lakarpusky/claude-epc-workflow.git /tmp/claude-epc
-mkdir -p ~/.claude/{agents,commands,hooks,skills,templates}
-cp /tmp/claude-epc/agents/*.md ~/.claude/agents/
-cp /tmp/claude-epc/commands/*.md ~/.claude/commands/
-cp -R /tmp/claude-epc/skills/. ~/.claude/skills/
-cp /tmp/claude-epc/templates/*.md ~/.claude/templates/
-cp /tmp/claude-epc/hooks/lint-edited.sh ~/.claude/hooks/
-chmod +x ~/.claude/hooks/lint-edited.sh
-```
-
-Then copy the `PostToolUse` block from `settings.json` into yours, or the hook won't run. The rest is only a reference. [COMPANIONS.md](./COMPANIONS.md) covers the optional `CLAUDE.md` files.
-
-**From v1:** delete `react-virtuoso`, `javascript-specialist`, `test-sentinel` and `pwa-architect` from `~/.claude/agents/`, and `verify-frontend.sh` from `~/.claude/hooks/`.
+Delete `react-virtuoso`, `javascript-specialist`, `test-sentinel` and `pwa-architect` from `~/.claude/agents/`, and `verify-frontend.sh` from `~/.claude/hooks/`.
 
 ## Credits
 
