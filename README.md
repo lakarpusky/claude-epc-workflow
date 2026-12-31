@@ -1,6 +1,6 @@
 # Claude EPC Workflow
 
-One command that takes a change from the issue to the commit in Claude Code.
+Give Claude Code a task and get back a commit you can trust.
 
 - **`/epc`** explores, plans, codes and tests, all in one conversation.
 - **`review`**, a separate agent, checks the plan and the code.
