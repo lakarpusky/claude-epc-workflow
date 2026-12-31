@@ -40,27 +40,31 @@ These two are up to you, because it never touches them:
 - **`settings.json`:** copy the `PostToolUse` block into yours, or the lint hook won't run. The rest is only a reference.
 - **`CLAUDE.md`:** optional. See [Companions.md](./Companions.md).
 
+In each project, keep `tasks/` out of git. `/epc` saves its work there:
+
+- **`.gitignore`** in your own repo, so it works in every clone.
+- **`.git/info/exclude`** in a shared repo, so it stays only on your machine.
+
 ## Use
 
 ```
 /epc fix the orders filter that resets on reload
 /epc quick rename the Save button to Submit
+/epc orders-filter      # continue a task after /clear
 ```
 
-| Mode | Use when |
-|---|---|
-| `quick` | The fix is clear. Skips the options and `review` |
-| `standard` (default) | Most changes |
-| `architect` | You want a deeper comparison and to choose yourself |
-| `emergency` | Production is broken. Proposes the revert first |
+Put a mode first to change how it works:
 
-- **Big tasks:** if a request holds several tasks in different contexts, it's split into parts, each with its own review and commit.
-- **Continue later:** the plan and the state are saved in `tasks/<name>/`. Run `/clear`, then `/epc <name>`. You can also start from a `task.md` you wrote.
+| Mode | Use when | What changes |
+|---|---|---|
+| `quick` | The fix is clear | No options and no `review` |
+| `architect` | The decision matters | Compares in more depth, and you choose |
+| `emergency` | Production is broken | Proposes the revert first, and you approve it |
 
-Keep `tasks/` out of git:
+> The default is `standard`: it does every step, and you don't need to type it.
 
-- **`.gitignore`** in your own repo, so it works in every clone.
-- **`.git/info/exclude`** in a shared repo, so it stays only on your machine.
+- **Big tasks** are split into parts, each with its own review and commit.
+- **Your own notes:** the plan and the state are in `tasks/<name>/`. You can write a `task.md` there first and start from it.
 
 ## What's included
 
