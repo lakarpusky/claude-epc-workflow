@@ -6,6 +6,8 @@ Give Claude Code a task and get back a commit you can trust.
 - **`review`**, a separate agent, checks the plan and the code.
 - **You** start it, and decide only what the project can't answer.
 
+> `/epc` uses your session's model. `review` and `e2e-pilot` use Sonnet, and `Explore` uses Haiku. To change them, edit `model:` and `effort:` in their files, in [`agents/`](./agents).
+
 Every task goes through the same cycle. The plan decides how many times it runs, and what happens when a task ends:
 
 ![The task cycle on top, and below it how a simple plan and a big plan use it](./docs/workflow.svg)
@@ -95,7 +97,6 @@ A [hook](./hooks/lint-edited.sh) also lints each JS or TS file after an edit.
 - **Your standards:** edit `review-standards`. For one project only, add `.claude/skills/review-cases/SKILL.md` there.
 - **Your language:** add `~/.claude/skills/<language>/SKILL.md`, and `/epc` loads it when needed. Its `references/review.md` is read only by `review`.
 - **Your corrections:** `/ruminate [days]` reads what you typed in past conversations and proposes rules. Claude Code deletes them after 30 days, unless you raise `cleanupPeriodDays`.
-- **Models:** `/epc` uses your session's model. `review` and `e2e-pilot` use Sonnet, and `Explore` uses Haiku. To change them, edit `model:` and `effort:` in their files, in [`agents/`](./agents).
 
 ## Why one conversation
 
