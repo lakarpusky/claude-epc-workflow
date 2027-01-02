@@ -6,11 +6,9 @@ Give Claude Code a task and get back a commit you can trust.
 - **`review`**, a separate agent, checks the plan and the code.
 - **You** start it, and decide only what the project can't answer.
 
-> Built for `/model sonnet` and `/effort high` on a Pro plan.
-
 Every task goes through the same cycle. The plan decides how many times it runs, and what happens when a task ends:
 
-![The task cycle: /epc explores, plans, codes, checks the task with the lint and its own tests, and commits, and the review agent checks the plan and the code. A task that can't go on without you leaves the normal flow: a simple plan waits for your decision, and a big plan sets it aside and goes on with the next one. A big plan runs the cycle for each task. Then both run all the tests, up to five times. If the changes broke some, each cause is a new task for the cycle. When there are no new failures, or after the last run, /epc reports](./docs/workflow.svg)
+![The task cycle on top, and below it how a simple plan and a big plan use it](./docs/workflow.svg)
 
 You only act in the green boxes. See [what each step does and why](./docs/how-it-works.md).
 
@@ -53,7 +51,8 @@ In each project, keep `tasks/` out of git. `/epc` saves its work there:
 ```
 /epc fix the orders filter that resets on reload
 /epc quick rename the Save button to Submit
-/epc orders-filter      # continue a task after /clear
+/epc fix every issue in docs/qa-report.md   # a big plan: one task per issue
+/epc orders-filter                          # continue a task after /clear
 ```
 
 Put a mode first to change how it works:
@@ -96,15 +95,11 @@ A [hook](./hooks/lint-edited.sh) also lints each JS or TS file after an edit.
 - **Your standards:** edit `review-standards`. For one project only, add `.claude/skills/review-cases/SKILL.md` there.
 - **Your language:** add `~/.claude/skills/<language>/SKILL.md`, and `/epc` loads it when needed. Its `references/review.md` is read only by `review`.
 - **Your corrections:** `/ruminate [days]` reads what you typed in past conversations and proposes rules. Claude Code deletes them after 30 days, unless you raise `cleanupPeriodDays`.
-- **Models:** agents run on Sonnet, and `Explore` on Haiku. Change `model:` and `effort:` in each one.
+- **Models:** `/epc` uses your session's model. `review` and `e2e-pilot` use Sonnet, and `Explore` uses Haiku. To change them, edit `model:` and `effort:` in their files, in [`agents/`](./agents).
 
 ## Why one conversation
 
 [Agents lose context at each handoff and cost more](./docs/why-one-conversation.md), so one conversation does the work and only the review is separate.
-
-## Why one commit per task
-
-[Each commit should prove that one task is done](./docs/how-it-works.md), so a big plan runs without stopping and you can check, trust or undo each task on its own.
 
 ## Credits
 
