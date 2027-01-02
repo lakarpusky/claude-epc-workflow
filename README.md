@@ -99,6 +99,10 @@ A [hook](./hooks/lint-edited.sh) also lints each JS or TS file after an edit.
 
 [Agents lose context at each handoff and cost more](./docs/why-one-conversation.md), so one conversation does the work and only the review is separate.
 
+## Why one commit per task
+
+[Each commit should prove that one task is done](./docs/why-one-commit-per-task.md), so a big plan runs without stopping and you can check, trust or undo each task on its own.
+
 ## Credits
 
 The workflow is my own. A few rules and ideas come from these two projects, both under MIT. Thank you!
