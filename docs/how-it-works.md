@@ -1,75 +1,73 @@
 # How it works, and why
 
-The goal is to give `/epc` a plan, leave it working, and come back to commits you can check, trust and undo one by one.
+You give `/epc` a plan and leave it working. You come back to commits you can check, trust and undo one by one.
 
 ![The task cycle on top, and below it how a simple plan and a big plan use it](./workflow.svg)
 
-## The task is the context
+## One task, one commit
 
-A context isn't the state, the view or the logic. It's the task itself: one result you can check on its own.
+A task is one result you can check on its own, however many steps or files it takes.
 
-- **A simple plan** is one task, even with 20 steps and 15 files.
-- **A big plan** is a main goal made of small plans. In a QA list with 40 issues, each issue is a task and says what its own context is.
+- **A simple plan** is one task.
+- **A big plan** has several, such as a QA list where each issue is a task.
 
-Both use the same cycle, and a big plan runs it for each task.
+Every task goes through the same cycle and ends in its own commit. If something breaks later, you know which task did it and can revert only that one.
+
+A task takes more than one commit only when that makes the history easier to read, such as a refactor before the fix. It's never split by layer: its state, view and logic go together.
 
 ## The task cycle
 
 | Step | What happens | Why |
 |---|---|---|
-| **Explore** | It reads the code as it is now | An earlier task may have changed it |
-| **Plan** | It compares options, and `review` checks the plan once | A wrong plan is cheaper to fix before the code |
-| **Code** | It writes the change, then runs the lint and the task's own tests, if it has any | The task proves itself, without running the whole suite |
-| **Fix** | `review` checks the code, up to 3 rounds, and `/epc` fixes what it found | Whoever wrote the code is too kind to it |
-| **Check again** | The same lint and tests, after the last fix | A fix can break what already passed |
-| **Commit** | By itself, only if everything above passed | The commit depends on that task being done, not on you being there |
+| **Explore** | It reads the code | In a big plan, an earlier task may have changed it |
+| **Plan** | It compares options, and `review` checks the plan once | A mistake is cheaper to fix before there's code |
+| **Code** | It makes the change, then runs the lint and the task's own tests, if it has any | It checks the task without running the whole suite |
+| **Fix** | `review` checks the code, up to 3 rounds, and `/epc` fixes what it finds | `review` didn't write the code, so it can see what `/epc` missed |
+| **Check again** | It runs the lint and those tests again | A fix can break something that worked |
+| **Commit** | It commits by itself when all of that passes | You don't have to confirm each task |
 
-If no test proves a task, it's still committed, and `/epc` says so in the report.
+If no test proves the task, it's committed anyway, and the report says so.
 
-It's normally one commit for each task, and more only when that makes the history easier to read, such as a refactor before the fix. It's never split by layer.
+This is the default mode. `quick` skips the options and `review`.
 
 ## When a task needs you
 
-It's the exception: the task leaves the normal flow because it can't go on without you. The orange circles in the diagram show where it can happen:
+Sometimes a task can't go on without you. The orange circles in the diagram show where:
 
 | Step | When |
 |---|---|
-| **Plan** | It needs a decision only you can make, or something outside the code is missing |
-| **Code** | Your request and the project's rules don't say what to do, or whether a failing test or the code is wrong |
+| **Plan** | Only you can decide something, or something outside the code is missing |
+| **Code** | It isn't clear what to do, or whether the code or a failing test is wrong |
 | **Fix** | `/epc` and `review` don't agree, or there's still a problem after 3 rounds |
 
-- **In a simple plan,** it waits for your decision, and your answer takes it back to the cycle.
-- **In a big plan,** it sets the task aside and goes on. It commits the part that works, takes the rest out of the code and writes down what's missing. You decide at the end, and those tasks go through the cycle too.
+- **A simple plan** waits for your answer and continues.
+- **A big plan** sets the task aside and goes on with the next one. It commits the part that works, takes the rest out of the code and writes down what's missing. At the end it asks you, and finishes those tasks with your answers.
 
-## When tests fail at the end
+## When all the tasks are done
 
-Each task already proved itself. When there are none left, the whole suite checks that they work together in the app.
+A task's own tests can't show what it broke somewhere else, so the whole suite runs at the end. If the changes broke any test:
 
-1. **It finds why each test fails.** If the behavior shouldn't have changed, it fixes the code. If your request changed it on purpose, it updates the test. If it isn't clear, it needs you. It never changes a test only to make it pass.
-2. **Each cause is a new task.** It goes through the same cycle, and it isn't committed until the tests it came to fix pass.
-3. **The whole suite runs again.** If a test still fails, it looks for the cause again and tries another approach.
-4. **It ends** when there are no new failures, or after 5 runs: the first one finds the failures, and the other four give it room to solve them without running forever.
+1. **It finds the cause.** If the behavior shouldn't have changed, it fixes the code. If you asked for that change, it updates the test. If it isn't clear, it needs you.
+2. **Each cause is a new task,** with the same cycle and its own commit.
+3. **The suite runs again.** If a test still fails, it tries another approach.
 
-What still fails after the last run goes in the report, with what it tried, and the edits that didn't work are removed. In a big plan, that task also waits for your decision. Tests that were failing before the plan are reported, not fixed.
+It stops when there are no new failures, or after 5 runs: one to find the failures and four to solve them. If a test still fails then, it removes the edits that didn't work and reports what it tried. In a big plan, it also asks you what to do.
+
+Tests that already failed before the plan are reported, not fixed.
 
 ## Other decisions
 
 | Decision | Why |
 |---|---|
-| It doesn't stop between tasks | Confirming 40 commits one by one isn't automation |
-| It doesn't leave the commits for the end | By then, several tasks have changed the same files and are hard to separate |
-| `review` checks each task, not the main plan | When every task is reviewed and done, the main plan is done too |
-| In a big plan, each task has its own folder, and `task.md` is the index | You can check them one by one without reading everything |
-| It never pushes | Nothing leaves your machine until you say so |
-
-These rules come from using `/epc` on a real list of 38 issues. It asked for a commit after each one and left every file in the same folder. The new rules haven't been through a list that long yet.
+| The commits aren't left for the end | By then, several tasks have changed the same files and are hard to separate |
+| Nobody reviews the main plan | `review` already checked every task in it |
+| In a big plan, each task has its own folder, and `task.md` is the index | You can check them one by one |
+| It never pushes | You decide when the work leaves your machine |
 
 ## Where it's going
 
-Each commit should prove itself: **the change and the test that proves it, together.**
+Today, `/epc` writes tests only when you ask. The goal is that every commit includes the unit or E2E test that proves its task.
 
-- **Done** will also mean that a unit or E2E test fails without the change and passes with it.
-- If a test fails later, it points to one task, and you can revert only that one.
-- You'd only try by hand what a test can't prove.
+A test is a proof only if it fails without the change and passes with it. If it passes both ways, it would also pass with the bug still there. A refactor is the exception: its tests pass before and after, because the behavior doesn't change.
 
-For now, `/epc` writes tests only when you ask.
+Then you'd only try by hand what a test can't prove.
