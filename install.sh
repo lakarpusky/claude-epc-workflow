@@ -24,7 +24,7 @@ while IFS= read -r file; do
   fi
   cp "$file" "$dest"
 done < <(find agents commands hooks skills templates -type f ! -name .DS_Store)
-chmod +x "$TARGET/hooks/lint-edited.sh"
+chmod +x "$TARGET"/hooks/{lint-edited,commit-gate}.sh
 
 echo "Installed in $TARGET: $new new, $updated updated."
 if [ "$updated" -gt 0 ]; then echo "Previous versions: $BACKUP"; fi
