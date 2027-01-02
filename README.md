@@ -2,21 +2,24 @@
 
 Give Claude Code a task and get back a commit you can trust.
 
-- **`/epc`** explores, plans, codes and tests, all in one conversation.
+- **`/epc`** explores, plans, codes, tests and commits, all in one conversation.
 - **`review`**, a separate agent, checks the plan and the code.
-- **You** decide only what the project can't answer, and confirm the commit. In a big plan, it commits each finished task by itself.
+- **You** start it, and decide only what the project can't answer.
 
 > Built for `/model sonnet` and `/effort high` on a Pro plan.
 
-![How a task runs: you type /epc and the task, /epc explores, plans, codes and verifies, the review agent checks the plan and the code, and when it approves, /epc runs all the tests and asks you to confirm the commit](./docs/workflow.svg)
+Every task goes through the same cycle. The plan decides how many times it runs, and what happens when a task ends:
 
-You only act in the green boxes. In a big plan, this repeats for each task, and `/epc` commits by itself.
+![The task cycle: /epc explores, plans, codes, checks the task with the lint and its own tests, and commits, and the review agent checks the plan and the code. A simple plan runs the cycle once and a big plan runs it for each task. Then both run all the tests, up to five times. If the changes broke some, each cause is a new task for the cycle. When there are no new failures, or after the last run, /epc reports](./docs/workflow.svg)
+
+You only act in the green boxes. See [what each step does and why](./docs/how-it-works.md).
 
 - **It reports** only what the diff can't show: its decisions, the risks, what else is affected and bugs it found.
-- **It writes tests** only when you ask.
+- **It commits** each task when its checks pass and `review` approves it. If no test proves it, it says so.
+- **It writes tests** only when you ask, and updates the ones that your change made outdated.
 - **It never** opens a browser, runs E2E specs, installs dependencies or pushes.
 
-> **Work in progress:** tests will prove each automatic commit. Then a simple task will commit by itself too, when it ends with nothing to report.
+> **Work in progress:** soon, each commit will include the tests that prove it.
 
 ## Install
 
@@ -37,7 +40,7 @@ git pull && ./install.sh
 
 These two are up to you, because it never touches them:
 
-- **`settings.json`:** copy the `PostToolUse` block into yours, or the lint hook won't run. The rest is only a reference. If you have `git commit` under `ask`, big plans will stop at each commit.
+- **`settings.json`:** copy the `PostToolUse` block into yours, or the lint hook won't run. The rest is only a reference. If you have `git commit` under `ask`, `/epc` will stop at each commit.
 - **`CLAUDE.md`:** optional. See [Companions.md](./Companions.md).
 
 In each project, keep `tasks/` out of git. `/epc` saves its work there:
@@ -101,7 +104,7 @@ A [hook](./hooks/lint-edited.sh) also lints each JS or TS file after an edit.
 
 ## Why one commit per task
 
-[Each commit should prove that one task is done](./docs/why-one-commit-per-task.md), so a big plan runs without stopping and you can check, trust or undo each task on its own.
+[Each commit should prove that one task is done](./docs/how-it-works.md), so a big plan runs without stopping and you can check, trust or undo each task on its own.
 
 ## Credits
 

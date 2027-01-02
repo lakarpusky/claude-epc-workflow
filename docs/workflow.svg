@@ -1,13 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1004" height="268" viewBox="0 0 1004 268" role="img" aria-labelledby="title desc" xmlns:c2pa="http://c2pa.org/manifest">
-  <title id="title">How a task runs with /epc</title>
-  <desc id="desc">You type /epc and the task. /epc explores and writes the plan, and the review agent checks it once. It stops for your decision only if there is a doubt. When the plan is approved, it codes, runs the related tests and lint, and fixes what review finds, up to three rounds, and stops for you only if they disagree. When the code is approved, /epc runs all the tests, reports, shows the commits it will make and asks you. You read the diff and confirm, or say not yet and it fixes what you tell it and asks again.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1004" height="1196" viewBox="0 0 1004 1196" role="img" aria-labelledby="title desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="title">How /epc works</title>
+  <desc id="desc">The task cycle is the same for every task. /epc explores the code and writes the plan, and the review agent checks the plan once. When it's approved, /epc codes and runs the lint and the task's own tests, if it has any. The review agent checks the code, up to three rounds, and /epc fixes what it found. When it's approved, /epc runs the lint and those tests again and commits the task by itself. The task needs you if the plan is in doubt or blocked, if something isn't clear while coding, or if the review isn't settled. A simple plan is one task, and if it needs you, it waits for your decision. A big plan is a list, or several tasks: /epc splits it, one item, one task, and the cycle runs once for each. A task that needs you is set aside, and it goes on while there are tasks left. Then both plans run all the tests to check the app, up to five times. If the changes caused new failures, each cause is a new task that goes through the cycle, and the tests run again. When there are no new failures, or after the last run, /epc reports the commits and the risks. In a big plan, it then asks you to decide what still needs you, and those tasks go through the cycle too.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; text-anchor: middle; dominant-baseline: central; }
     .title { font-size: 14px; font-weight: 500; }
     .note { font-size: 12px; }
     .label { font-size: 12px; text-anchor: start; fill: #7d7d7d; }
+    .end { text-anchor: end; }
     .mid { text-anchor: middle; }
     .arrow { stroke: #878787; stroke-width: 1.5; fill: none; }
+    .frame { fill: none; stroke: #878787; stroke-width: 1; }
+    .head { font-size: 14px; font-weight: 600; text-anchor: start; fill: #7d7d7d; }
+    .out rect { fill: none; stroke: #878787; stroke-width: 1.5; }
+    .out .title, .out .note { fill: #7d7d7d; }
+    .bar { stroke: #878787; stroke-width: 1; }
+    .loop { stroke-dasharray: 5 4; }
     rect { stroke-width: 0.5; }
     .you rect, rect.you { fill: #E1F5EE; stroke: #0F6E56; }
     .you .title { fill: #085041; } .you .note { fill: #0F6E56; }
@@ -15,7 +22,15 @@
     .epc .title { fill: #444444; } .epc .note { fill: #5E5E5E; }
     .review rect, rect.review { fill: #EEEDFE; stroke: #534AB7; }
     .review .title { fill: #3C3489; } .review .note { fill: #534AB7; }
+    .cycle rect, rect.cycle { fill: #E6F1FB; stroke: #185FA5; }
+    .cycle .title, .cyclehead { fill: #0C447C; } .cycle .note { fill: #185FA5; } .cycle .bar { stroke: #185FA5; stroke-width: 0.5; }
+    .head { fill: #444444; } .cyclehead { font-size: 14px; font-weight: 600; text-anchor: start; }
+    .panel { fill: none; stroke: #B3B3B3; stroke-width: 1; } .panel.main { stroke: #185FA5; }
+    .ask path { fill: none; stroke: #878787; stroke-width: 1.5; } .ask .title { fill: #7d7d7d; }
     @media (prefers-color-scheme: dark) {
+      .cycle rect, rect.cycle { fill: #0C447C; stroke: #85B7EB; }
+      .cycle .title, .cyclehead { fill: #B5D4F4; } .cycle .note { fill: #85B7EB; } .cycle .bar { stroke: #85B7EB; }
+      .head { fill: #EFEFEF; } .panel { stroke: #5E5E5E; } .panel.main { stroke: #85B7EB; }
       .you rect, rect.you { fill: #085041; stroke: #5DCAA5; }
       .you .title { fill: #9FE1CB; } .you .note { fill: #5DCAA5; }
       .epc rect, rect.epc { fill: #444444; stroke: #B3B3B3; }
@@ -29,77 +44,204 @@
       <path d="M2 1L8 5L2 9" fill="none" stroke="#878787" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
-  <g class="you">
-    <rect x="16" y="108" width="120" height="52" rx="8"/>
-    <text class="title" x="76" y="126">/epc &lt;task&gt;</text>
-    <text class="note" x="76" y="144">You start it here</text>
+  <rect class="panel main" x="16" y="16" width="972" height="306" rx="12"/>
+  <text class="cyclehead" x="36" y="44">The task cycle</text>
+  <text class="label" x="36" y="64">Every task goes through it</text>
+  <g class="out">
+    <rect x="36" y="180" width="72" height="40" rx="20"/>
+    <text class="title" x="72" y="200">A task</text>
   </g>
-  <path class="arrow" d="M136 134H156" marker-end="url(#head)"/>
+  <path class="arrow" d="M108 200H128" marker-end="url(#head)"/>
   <g class="epc">
-    <rect x="158" y="108" width="120" height="52" rx="8"/>
-    <text class="title" x="218" y="126">Explore</text>
-    <text class="note" x="218" y="144">Reads the code</text>
+    <rect x="130" y="174" width="120" height="52" rx="8"/>
+    <text class="title" x="190" y="192">Explore</text>
+    <text class="note" x="190" y="210">Reads the code</text>
   </g>
-  <path class="arrow" d="M278 134H298" marker-end="url(#head)"/>
+  <path class="arrow" d="M250 200H270" marker-end="url(#head)"/>
   <g class="epc">
-    <rect x="300" y="108" width="120" height="52" rx="8"/>
-    <text class="title" x="360" y="126">Plan</text>
-    <text class="note" x="360" y="144">Compares options</text>
+    <rect x="272" y="174" width="120" height="52" rx="8"/>
+    <text class="title" x="332" y="192">Plan</text>
+    <text class="note" x="332" y="210">Compares options</text>
   </g>
-  <path class="arrow" d="M420 134H440" marker-end="url(#head)"/>
+  <path class="arrow" d="M392 200H412" marker-end="url(#head)"/>
+  <g class="epc">
+    <rect x="414" y="174" width="120" height="52" rx="8"/>
+    <text class="title" x="474" y="192">Code</text>
+    <text class="note" x="474" y="210">Lint, tests if any</text>
+  </g>
+  <path class="arrow" d="M534 200H554" marker-end="url(#head)"/>
+  <g class="epc">
+    <rect x="556" y="174" width="120" height="52" rx="8"/>
+    <text class="title" x="616" y="192">Fix</text>
+    <text class="note" x="616" y="210">What review found</text>
+  </g>
+  <path class="arrow" d="M676 200H696" marker-end="url(#head)"/>
+  <g class="epc">
+    <rect x="698" y="174" width="120" height="52" rx="8"/>
+    <text class="title" x="758" y="192">Check again</text>
+    <text class="note" x="758" y="210">Lint, tests if any</text>
+  </g>
+  <path class="arrow" d="M818 200H846" marker-end="url(#head)"/>
   <g class="review">
-    <rect x="300" y="24" width="120" height="52" rx="8"/>
-    <text class="title" x="360" y="42">review</text>
-    <text class="note" x="360" y="60">Checks it once</text>
+    <rect x="272" y="90" width="120" height="52" rx="8"/>
+    <text class="title" x="332" y="108">review</text>
+    <text class="note" x="332" y="126">Checks it once</text>
   </g>
-  <g class="you">
-    <rect x="300" y="192" width="120" height="52" rx="8"/>
-    <text class="title" x="360" y="210">DECIDE</text>
-    <text class="note" x="360" y="228">Only if in doubt</text>
-  </g>
-  <path class="arrow" d="M360 78V106" marker-start="url(#head)" marker-end="url(#head)"/>
-  <path class="arrow" d="M360 162V190" marker-start="url(#head)" marker-end="url(#head)"/>
-  <g class="epc">
-    <rect x="442" y="108" width="120" height="52" rx="8"/>
-    <text class="title" x="502" y="126">Code</text>
-    <text class="note" x="502" y="144">With tests and lint</text>
-  </g>
-  <path class="arrow" d="M562 134H582" marker-end="url(#head)"/>
-  <g class="epc">
-    <rect x="584" y="108" width="120" height="52" rx="8"/>
-    <text class="title" x="644" y="126">Fix</text>
-    <text class="note" x="644" y="144">What review found</text>
-  </g>
-  <path class="arrow" d="M704 134H724" marker-end="url(#head)"/>
+  <path class="arrow" d="M332 144V172" marker-start="url(#head)" marker-end="url(#head)"/>
   <g class="review">
-    <rect x="584" y="24" width="120" height="52" rx="8"/>
-    <text class="title" x="644" y="42">review</text>
-    <text class="note" x="644" y="60">Up to 3 rounds</text>
+    <rect x="556" y="90" width="120" height="52" rx="8"/>
+    <text class="title" x="616" y="108">review</text>
+    <text class="note" x="616" y="126">Up to 3 rounds</text>
   </g>
-  <g class="you">
-    <rect x="584" y="192" width="120" height="52" rx="8"/>
-    <text class="title" x="644" y="210">DECIDE</text>
-    <text class="note" x="644" y="228">If they disagree</text>
-  </g>
-  <path class="arrow" d="M644 78V106" marker-start="url(#head)" marker-end="url(#head)"/>
-  <path class="arrow" d="M644 162V190" marker-start="url(#head)" marker-end="url(#head)"/>
+  <path class="arrow" d="M616 144V172" marker-start="url(#head)" marker-end="url(#head)"/>
+  <text class="label mid" x="474" y="160">When approved</text>
+  <text class="label mid" x="758" y="160">When approved</text>
+  <path class="arrow" d="M332 226V270Q332 278 340 278H846" marker-end="url(#head)"/>
+  <path class="arrow" d="M616 226V278"/>
+  <path class="arrow" d="M474 226V278"/>
+  <text class="label" x="484" y="246">If it isn't clear</text>
+  <text class="label" x="342" y="246">In doubt or blocked</text>
+  <text class="label" x="626" y="246">If it isn't settled</text>
   <g class="epc">
-    <rect x="726" y="108" width="120" height="52" rx="8"/>
-    <text class="title" x="786" y="126">All tests</text>
-    <text class="note" x="786" y="144">Then it asks you</text>
+    <rect x="848" y="174" width="120" height="52" rx="8"/>
+    <text class="title" x="908" y="192">Commit</text>
+    <text class="note" x="908" y="210">By itself</text>
   </g>
-  <path class="arrow" d="M846 134H866" marker-end="url(#head)"/>
+  <g class="out">
+    <rect x="848" y="252" width="120" height="52" rx="26"/>
+    <text class="title" x="908" y="270">Needs you</text>
+    <text class="note" x="908" y="288">To continue</text>
+  </g>
+  <rect class="panel " x="16" y="342" width="478" height="810" rx="12"/>
+  <text class="head" x="36" y="370">A simple plan</text>
+  <text class="label" x="36" y="390">One task</text>
+  <rect class="panel " x="510" y="342" width="478" height="810" rx="12"/>
+  <text class="head" x="530" y="370">A big plan</text>
+  <text class="label" x="530" y="390">A list, or several tasks</text>
   <g class="you">
-    <rect x="868" y="108" width="120" height="52" rx="8"/>
-    <text class="title" x="928" y="126">Commit?</text>
-    <text class="note" x="928" y="144">Confirm, or not yet</text>
+    <rect x="76" y="422" width="156" height="52" rx="8"/>
+    <text class="title" x="154" y="440">/epc &lt;task&gt;</text>
+    <text class="note" x="154" y="458">You start it here</text>
   </g>
-  <text class="label mid" x="502" y="94">When approved</text>
-  <text class="label mid" x="786" y="94">When approved</text>
-  <rect class="you" x="16" y="238" width="12" height="12" rx="2"/>
-  <text class="label" x="34" y="244">You</text>
-  <rect class="epc" x="76" y="238" width="12" height="12" rx="2"/>
-  <text class="label" x="94" y="244">/epc</text>
-  <rect class="review" x="140" y="238" width="12" height="12" rx="2"/>
-  <text class="label" x="158" y="244">The review agent</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkOTFiYjUyOS0xZWI1LTQ5NjktODljNC0wNDI2MzdhODJjMTQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGt9tCHs6cN+cx6/+veHKdAAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1NGMyMThmNC0wODU2LTRjZjMtYjZjYy03MWVhMDIyNDZhYWVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoBQtJe+gzEaPsl7hU3UDKOwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggpi+bir9A8PidqZ12fenorbNBWO+Y0pJY/H9bevyVwjGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDxI7/BTlTzC5LtIhoq1BmcAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIElRLwK1ygReGDQQoW34kYcpVAaxyGyatn7ZMP5qjOs+ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRaxZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQ5MWJiNTI5LTFlYjUtNDk2OS04OWM0LTA0MjYzN2E4MmMxNC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmY3MjlkNTRlLWE5ZTQtNDNiYy04YTE0LTllOWY3YTc3ZTkxYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCmL5uKv0Dw+J2pnXZ96eits0FY75jSklj8f1t6/JXCMaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggVciqGLH0rQS9IwWEVZjD0lwug8VusAV7amOiEOO5JWaiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg7yChpQHsG008FzitxYegdOu2ir9TOJxBuV1xWb8aEMB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEySufYbe2s2rcXBcozXwQTBTasnivOoTl9yiSkMGHzd59LpY8F7nDqv3KDjp6WCJzITsaxEZFNDM6vzr1AgkwE=</c2pa:manifest></metadata></svg>
+  <path class="arrow" d="M154 474V604" marker-end="url(#head)"/>
+  <g class="cycle">
+    <rect x="76" y="606" width="156" height="52" rx="8"/>
+    <path class="bar" d="M86 606V658"/>
+    <path class="bar" d="M222 606V658"/>
+    <text class="title" x="154" y="624">The task cycle</text>
+    <text class="note" x="154" y="642">Explore to commit</text>
+  </g>
+  <path class="arrow" d="M234 632H322" marker-start="url(#head)" marker-end="url(#head)"/>
+  <text class="label mid" x="278.0" y="618">Needs you</text>
+  <g class="you">
+    <rect x="324" y="606" width="116" height="52" rx="8"/>
+    <text class="title" x="382" y="624">DECIDE</text>
+    <text class="note" x="382" y="642">It waits for you</text>
+  </g>
+  <path class="arrow" d="M154 658V788" marker-end="url(#head)"/>
+  <text class="label end" x="142" y="724.0">Committed</text>
+  <g class="epc">
+    <rect x="76" y="790" width="156" height="52" rx="8"/>
+    <text class="title" x="154" y="808">All tests</text>
+    <text class="note" x="154" y="826">Up to 5 runs</text>
+  </g>
+  <path class="arrow" d="M154 842V970" marker-end="url(#head)"/>
+  <g class="ask">
+    <path d="M88 1000L154 972L220 1000L154 1028Z"/>
+    <text class="title" x="154" y="1000">New failures?</text>
+  </g>
+  <path class="arrow" d="M220 1000H322" marker-end="url(#head)"/>
+  <text class="label mid" x="272.0" y="986">Yes</text>
+  <g class="epc">
+    <rect x="324" y="974" width="116" height="52" rx="8"/>
+    <text class="title" x="382" y="992">New task</text>
+    <text class="note" x="382" y="1010">One per cause</text>
+  </g>
+  <path class="arrow loop" d="M382 974V716Q382 708 374 708H214Q206 708 206 700V660" marker-end="url(#head)"/>
+  <path class="arrow" d="M154 1028V1064" marker-end="url(#head)"/>
+  <text class="label" x="166" y="1046.0">No, or last run</text>
+  <g class="epc">
+    <rect x="76" y="1066" width="156" height="52" rx="8"/>
+    <text class="title" x="154" y="1084">Report</text>
+    <text class="note" x="154" y="1102">Commits and risks</text>
+  </g>
+  <g class="you">
+    <rect x="598" y="422" width="156" height="52" rx="8"/>
+    <text class="title" x="676" y="440">/epc &lt;list&gt;</text>
+    <text class="note" x="676" y="458">You start it here</text>
+  </g>
+  <path class="arrow" d="M676 474V512" marker-end="url(#head)"/>
+  <g class="epc">
+    <rect x="598" y="514" width="156" height="52" rx="8"/>
+    <text class="title" x="676" y="532">Split</text>
+    <text class="note" x="676" y="550">One item, one task</text>
+  </g>
+  <path class="arrow" d="M676 566V604" marker-end="url(#head)"/>
+  <g class="cycle">
+    <rect x="598" y="606" width="156" height="52" rx="8"/>
+    <path class="bar" d="M608 606V658"/>
+    <path class="bar" d="M744 606V658"/>
+    <text class="title" x="676" y="624">The task cycle</text>
+    <text class="note" x="676" y="642">Once for each task</text>
+  </g>
+  <path class="arrow" d="M754 632H844" marker-end="url(#head)"/>
+  <text class="label mid" x="800.0" y="618">Needs you</text>
+  <g class="epc">
+    <rect x="846" y="606" width="116" height="52" rx="8"/>
+    <text class="title" x="904" y="624">Set aside</text>
+    <text class="note" x="904" y="642">It goes on</text>
+  </g>
+  <path class="arrow" d="M676 658V694" marker-end="url(#head)"/>
+  <text class="label" x="688" y="678.0">Committed</text>
+  <g class="ask">
+    <path d="M610 724L676 696L742 724L676 752Z"/>
+    <text class="title" x="676" y="724">Tasks left?</text>
+  </g>
+  <path class="arrow" d="M904 658V724"/>
+  <path class="arrow" d="M904 724H744" marker-end="url(#head)"/>
+  <path class="arrow" d="M676 752V788" marker-end="url(#head)"/>
+  <text class="label" x="688" y="770.0">No</text>
+  <g class="epc">
+    <rect x="598" y="790" width="156" height="52" rx="8"/>
+    <text class="title" x="676" y="808">All tests</text>
+    <text class="note" x="676" y="826">Up to 5 runs</text>
+  </g>
+  <path class="arrow" d="M676 842V878" marker-end="url(#head)"/>
+  <g class="ask">
+    <path d="M610 908L676 880L742 908L676 936Z"/>
+    <text class="title" x="676" y="908">New failures?</text>
+  </g>
+  <path class="arrow" d="M742 908H844" marker-end="url(#head)"/>
+  <text class="label mid" x="794.0" y="894">Yes</text>
+  <g class="epc">
+    <rect x="846" y="882" width="116" height="52" rx="8"/>
+    <text class="title" x="904" y="900">New task</text>
+    <text class="note" x="904" y="918">One per cause</text>
+  </g>
+  <path class="arrow loop" d="M904 882V724"/>
+  <path class="arrow" d="M676 936V972" marker-end="url(#head)"/>
+  <text class="label" x="688" y="954.0">No, or last run</text>
+  <g class="epc">
+    <rect x="598" y="974" width="156" height="52" rx="8"/>
+    <text class="title" x="676" y="992">Report</text>
+    <text class="note" x="676" y="1010">Commits and risks</text>
+  </g>
+  <path class="arrow" d="M676 1026V1064" marker-end="url(#head)"/>
+  <text class="label" x="688" y="1046.0">If any</text>
+  <g class="you">
+    <rect x="598" y="1066" width="156" height="52" rx="8"/>
+    <text class="title" x="676" y="1084">DECIDE</text>
+    <text class="note" x="676" y="1102">What still needs you</text>
+  </g>
+  <path class="arrow loop" d="M598 1092H556Q548 1092 548 1084V640Q548 632 556 632H596" marker-end="url(#head)"/>
+  <path class="arrow loop" d="M610 724H548"/>
+  <text class="label mid" x="579.0" y="710">Yes</text>
+  <rect class="you" x="16" y="1170" width="12" height="12" rx="2"/>
+  <text class="label" x="34" y="1176">You</text>
+  <rect class="epc" x="76" y="1170" width="12" height="12" rx="2"/>
+  <text class="label" x="94" y="1176">/epc</text>
+  <rect class="review" x="140" y="1170" width="12" height="12" rx="2"/>
+  <text class="label" x="158" y="1176">The review agent</text>
+  <rect class="cycle" x="268" y="1170" width="12" height="12" rx="2"/>
+  <text class="label" x="286" y="1176">The task cycle, used by both plans</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3YjNlZWFiNi1iY2FkLTQ0ZDQtYjQxMy01NzAwMzU1NWQyNjUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaAiRsIjV90a+NH+IfWpTybsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmMTkyZGNhNi1jYTQ4LTRiYWYtOTA1YS04MTYwMTU5MGMzZDdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoBCE05BZxx+QL86Rg8CI3cgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggCbXa04VfSWnuGsxdnGsq0r9YbVazEDvwgMHFk200SXWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaP/rBYcQ8sG5N6Kk4Qe4NLQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMUdzvcCPzM3ZO6TyodaJrVjAYiYBjGeryhJZX3xwZdPZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTWyZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjdiM2VlYWI2LWJjYWQtNDRkNC1iNDEzLTU3MDAzNTU1ZDI2NS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjU2ZWZhZDcwLTRiZTItNDg4Mi05NzYzLTRhNDJhMTZiNzlhMnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAJtdrThV9Jae4azF2cayrSv1htVrMQO/CAwcWTbTRJdaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggQ9b4Tlas1QiN1qQPQiKtLL5wEcDabKtJ4LgIIJhqAnGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggHbwRjXOoi6biK4ppB+iwEmCPm6yT72sKnnkpGgQeYBh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFC8bDG1EeL56hu2gnMlO9O4cngyxrOou7J+07RdIM9vLw91F202ed+RXT7QNo1GC7Ipw8w6jHQQYhFnRQ4jsWs=</c2pa:manifest></metadata></svg>
