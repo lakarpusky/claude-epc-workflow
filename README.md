@@ -10,7 +10,7 @@ Give Claude Code a task and get back a commit you can trust.
 
 Every task goes through the same cycle. The plan decides how many times it runs, and what happens when a task ends:
 
-![The task cycle: /epc explores, plans, codes, checks the task with the lint and its own tests, and commits, and the review agent checks the plan and the code. A simple plan runs the cycle once and a big plan runs it for each task. Then both run all the tests, up to five times. If the changes broke some, each cause is a new task for the cycle. When there are no new failures, or after the last run, /epc reports](./docs/workflow.svg)
+![The task cycle: /epc explores, plans, codes, checks the task with the lint and its own tests, and commits, and the review agent checks the plan and the code. A task that can't go on without you leaves the normal flow: a simple plan waits for your decision, and a big plan sets it aside and goes on with the next one. A big plan runs the cycle for each task. Then both run all the tests, up to five times. If the changes broke some, each cause is a new task for the cycle. When there are no new failures, or after the last run, /epc reports](./docs/workflow.svg)
 
 You only act in the green boxes. See [what each step does and why](./docs/how-it-works.md).
 

@@ -11,7 +11,7 @@ A context isn't the state, the view or the logic. It's the task itself: one resu
 - **A simple plan** is one task, even with 20 steps and 15 files.
 - **A big plan** is a main goal made of small plans. In a QA list with 40 issues, each issue is a task and says what its own context is.
 
-Both use the same cycle. A simple plan runs it once, and a big plan once for each task.
+Both use the same cycle, and a big plan runs it for each task.
 
 ## The task cycle
 
@@ -30,21 +30,27 @@ It's normally one commit for each task, and more only when that makes the histor
 
 ## When a task needs you
 
-It needs you when the plan is in doubt or blocked, when something isn't clear while coding, or when it can't settle something with `review`.
+It's the exception: the task leaves the normal flow because it can't go on without you. The orange circles in the diagram show where it can happen:
 
-- **In a simple plan,** it waits for your decision, because there's nothing else to do.
+| Step | When |
+|---|---|
+| **Plan** | It needs a decision only you can make, or something outside the code is missing |
+| **Code** | Your request and the project's rules don't say what to do, or whether a failing test or the code is wrong |
+| **Fix** | `/epc` and `review` don't agree, or there's still a problem after 3 rounds |
+
+- **In a simple plan,** it waits for your decision, and your answer takes it back to the cycle.
 - **In a big plan,** it sets the task aside and goes on. It commits the part that works, takes the rest out of the code and writes down what's missing. You decide at the end, and those tasks go through the cycle too.
 
-## When all the tests fail at the end
+## When tests fail at the end
 
 Each task already proved itself. When there are none left, the whole suite checks that they work together in the app.
 
-1. **It finds why each test fails.** If the behavior shouldn't have changed, it fixes the code. If your request changed it on purpose, it updates the test. It never changes a test only to make it pass.
+1. **It finds why each test fails.** If the behavior shouldn't have changed, it fixes the code. If your request changed it on purpose, it updates the test. If it isn't clear, it needs you. It never changes a test only to make it pass.
 2. **Each cause is a new task.** It goes through the same cycle, and it isn't committed until the tests it came to fix pass.
 3. **The whole suite runs again.** If a test still fails, it looks for the cause again and tries another approach.
 4. **It ends** when there are no new failures, or after 5 runs: the first one finds the failures, and the other four give it room to solve them without running forever.
 
-What still fails after the last run goes in the report, with what it tried, and the edits that didn't work are removed. Tests that were failing before the plan are reported, not fixed.
+What still fails after the last run goes in the report, with what it tried, and the edits that didn't work are removed. In a big plan, that task also waits for your decision. Tests that were failing before the plan are reported, not fixed.
 
 ## Other decisions
 
