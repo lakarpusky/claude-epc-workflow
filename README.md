@@ -10,13 +10,13 @@ Give Claude Code a task and get back a commit you can trust.
 
 ![How a task runs: you type /epc and the task, /epc explores, plans, codes and verifies, the review agent checks the plan and the code, and when it approves, /epc runs all the tests and asks you to confirm the commit](./docs/workflow.svg)
 
-You only act in the green boxes.
+You only act in the green boxes. In a big plan, this repeats for each task, and `/epc` commits by itself.
 
 - **It reports** only what the diff can't show: its decisions, the risks, what else is affected and bugs it found.
 - **It writes tests** only when you ask.
 - **It never** opens a browser, runs E2E specs, installs dependencies or pushes.
 
-> **Work in progress:** a simple task will commit by itself too, when it ends with nothing to report.
+> **Work in progress:** tests will prove each automatic commit. Then a simple task will commit by itself too, when it ends with nothing to report.
 
 ## Install
 
