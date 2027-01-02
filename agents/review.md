@@ -25,7 +25,7 @@ To review a plan, you need its path and the skills it uses. Load what `What to l
 - the diff file
 - the list of new files, which the diff may leave out
 - the skills used
-- for a task split into parts, which part this is and whether it's the last
+- for a sub plan of a big plan, which of its files an earlier one changed and that one's folder, and whether it's the last one of a split
 
 If one is missing, return `BLOCKED:` and name it.
 
@@ -33,7 +33,7 @@ The first round is the complete one. Report everything you'd block for, because 
 
 In a later round you get only the diff of the fixes. Use what you already read: check that each finding is really fixed, then review only what the fixes changed. If you're new to it, read the earlier report first. Bring up something else only if the solution doesn't work because of it.
 
-If it's one part of a bigger task, judge that part: what later parts will add isn't missing. It still has to work on its own. In the last part, also check that the whole request works from start to end.
+If it's a sub plan of a big plan, judge only that one: what later ones will add isn't missing. It still has to work on its own. If it changes a file that an earlier one changed, read that one's plan and check that what it fixed still works. If you're told it's the last one of a split, also check that the whole request works from start to end.
 
 ## What to load
 

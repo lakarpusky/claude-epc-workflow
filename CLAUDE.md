@@ -28,7 +28,7 @@ These apply everywhere, including inside `/epc` and subagents.
 - When asked to fix staged files, run `git diff --cached --name-only` first and scope work to that exact list.
 - Never `git add .` without confirming the file list.
 - Never install dependencies. Write the code as if they were installed and give me the command.
-- Never commit unless explicitly asked. Match the repo's existing commit style and never mention AI or Claude in the message.
+- Never commit unless explicitly asked. Inside `/epc`, follow its own rule for this. Match the repo's existing commit style and never mention AI or Claude in the message.
 - Before building shared infrastructure (storage, caching, HTTP wrappers), ask whether one already exists.
 - For pattern-based sweeps, count the matches in each file first; a file can hold more than the brief says.
 - Never run `git reset --hard` unless explicitly instructed. Use `git reset --soft HEAD~N` or `git stash` to preserve changes.

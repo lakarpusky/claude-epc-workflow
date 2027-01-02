@@ -18,7 +18,7 @@ The first word may be a mode. Default to `standard`.
 
 ## What you tell me
 
-I'm a senior developer and I know the code. Talk to me only at these two moments and say nothing in between, not even when you start. Use these labels as a list, one line each, with sub-items if one has several points. Leave out a label with nothing to say. Give the result and its proof, not adjectives, and don't explain a concept: name it.
+I'm a senior developer and I know the code. Talk to me only at these two moments and say nothing in between, not even when you start. In a big plan, the end is the end of all of it, as `epc-big-tasks` says. Use these labels as a list, one line each, with sub-items if one has several points. Leave out a label with nothing to say. Give the result and its proof, not adjectives, and don't explain a concept: name it.
 
 **You need me.** Only the decision, not the story:
 
@@ -52,7 +52,7 @@ COMMIT:
 
 ## Steps
 
-1. **Explore.** If `tasks/` already has a folder for this task, read it first and continue from there. If it has parts, load `epc-big-tasks`. If I wrote it before any work, it's the request: keep my text and add what's missing around it. If I gave you no task and none is in progress, ask me which one. Don't guess it from the code.
+1. **Explore.** If `tasks/` already has a folder for this task, read it first and continue from there. If it's a big plan, load `epc-big-tasks`. If I wrote it before any work, it's the request: keep my text and add what's missing around it. If I gave you no task and none is in progress, ask me which one. Don't guess it from the code.
 
    If I only ask why something happens, answer with the file and line, and stop. If I point you to a folder, a doc or a component to copy from, read all of it, not the part you think applies.
 
@@ -80,11 +80,11 @@ COMMIT:
    - **Fix every `B` without asking me,** even if it changes the solution. Then update the plan and remove what the old solution left behind. If the line it cites doesn't say what it claims, drop it and write the proof in `review.md`.
    - **Then resume the same `review` agent,** not a new one, with only the diff of the fixes. If it can't be resumed, start one with `review.md`. Three rounds at most. Fixing only an `S` doesn't need a round, but it goes under `RISK` as not reviewed.
    - **Come to me** if you disagree with the solution or with what my request means, if the same number comes back, or if the third round still has a `B`. Set the status to `waiting for me` and use `DECIDE`, with the solution from `review` as A and yours as B, without recommending one.
-7. **Run the whole test suite once,** in every mode. If something fails because of your change, fix the code, not the test, rerun what failed, then do one last full run. If it still fails, or it isn't from your change, put it under `RISK`.
+7. **Run the whole test suite once,** in every mode. If something fails because of your change, fix the code, not the test, rerun what failed, then do one last full run. If it still fails, or it isn't from your change, put it under `RISK`. If the suite can't even start, and not because of your change, write why in `task.md`, say it under `RISK` and don't run it again in this task.
 8. **Report** what `What you tell me` lists for finished code. Don't mention the findings from `review`: I read the diff first, and they're in `review.md`. Under `RISK`, say it if the change touches auth, stored data or widely shared code, so I run `/code-review`.
-9. **Ask me to commit.** Getting here means everything went well, so don't wait for me to say it. Load `git-wizard`, decide the groups and show them under `COMMIT`. Ask with two options: `Commit` or `Not yet`.
+9. **Ask me to commit.** In a big plan, don't ask: commit each sub plan as `epc-big-tasks` says. In a simple one, getting here means everything went well, so don't wait for me to say it. Load `git-wizard`, decide the groups and show them under `COMMIT`. Ask with two options: `Commit` or `Not yet`.
 
-   - **`Commit`:** make exactly those commits. It also means I tested it. Then say only which ones you made.
+   - **`Commit`:** make exactly those commits, then say only which ones you made. It doesn't mean I tested it.
    - **`Not yet`:** wait. If I tell you what's wrong, fix it, check it again and ask me again.
    - **Don't ask** while a check fails because of this change, or a `DECIDE` has no answer.
 
@@ -104,15 +104,15 @@ Use AskUserQuestion, one question at a time, with the options from `DECIDE`. If 
 - If I ask you to undo something, remove only your own edits, by hand. Never use `git checkout`, `restore`, `stash` or `reset`: they take other work with them.
 - If I say it works, or move on to something else, it's tested. Write it down and don't ask me to test it again.
 
-Load `git-wizard` for anything with git: commits, conflicts, bisects, lost commits or a revert. Never commit without my yes, and offer it only in step 9.
+Load `git-wizard` for anything with git: commits, conflicts, bisects, lost commits or a revert. Never commit without my yes, and offer it only in step 9. A big plan already has it for its sub plans.
 
 ## Task files
 
-Keep the state of the work in files, not in the conversation, in `tasks/<short-task-name>/`. Write them as short as what you tell me: one line per point, no empty sections, each thing in one place. `plan.md` is the plan and the decisions made on the way, with what settled them. `task.md` is the state:
+Keep the state of the work in files, not in the conversation, in `tasks/<short-task-name>/`. Write them as short as what you tell me: one line per point, no empty sections, each thing in one place. `plan.md` is the plan and the decisions made on the way, with what settled them. `task.md` is the state. A big plan uses the folders and the index from `epc-big-tasks` instead. A simple one:
 
 ```md
 # <task>
-Status: in progress | waiting for me | code done | tested by me | committed
+Status: in progress | waiting for me | code done | committed | tested by me
 Plan approved by: me | review | nobody yet
 Skills: <each one you loaded, without the epc- ones>
 Base: <commit the work started from>

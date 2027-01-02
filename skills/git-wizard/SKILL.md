@@ -1,6 +1,6 @@
 ---
 name: git-wizard
-description: Everything about working with git, from splitting, ordering and describing commits to merge and rebase conflicts, bisects, lost commits, force-push decisions, branch strategy, repository archaeology and emergency reverts. Use every time the user asks to commit and for any git problem, and never to commit without their yes.
+description: Everything about working with git, from splitting, ordering and describing commits to merge and rebase conflicts, bisects, lost commits, force-push decisions, branch strategy, repository archaeology and emergency reverts. Use every time the user asks to commit and for any git problem, and never to commit without their yes, which a big plan in /epc already has.
 ---
 
 # Git
@@ -9,7 +9,7 @@ For conflicts, rebases, bisects, reverts, lost commits or branch strategy, read 
 
 ## Limits
 
-Never commit, push, rewrite history, or drop or clear a stash unless the user asked for that exact action. If something is missing, stop and ask one question with the options.
+Never commit, push, rewrite history, or drop or clear a stash unless the user asked for that exact action. The only exception is committing a finished sub plan of a big plan in `/epc`. If something is missing, stop and ask one question with the options.
 
 ## What to remember
 
@@ -23,7 +23,7 @@ Read them before you start, and update them after something worth keeping.
 
 ## Commits
 
-Commit only when I ask, or when I confirm it at the end of `/epc`. Don't push unless I ask for that too. If the project has its own commit rules, in `CLAUDE.md`, its rules or your memory, follow those first.
+Commit only when I ask, when I confirm it at the end of `/epc`, or when `/epc` finishes a sub plan of a big plan. Don't push unless I ask for that too. If the project has its own commit rules, in `CLAUDE.md`, its rules or your memory, follow those first.
 
 This is the last step, so don't repeat what was already done in this conversation: no lint, tests, review or reading the diff again. Do only what's missing, such as reading the diff after `/clear`, or the second look at comments from `code-comments` if nobody did it. Don't change code here either, except to fix what a commit hook reports. If you or an automated review notice something, tell me and leave it.
 
@@ -32,7 +32,7 @@ This is the last step, so don't repeat what was already done in this conversatio
 Smart grouping: group by context, which means what each change is for. Don't go picking line by line.
 
 1. Decide the groups before staging anything, from what was done in this conversation and the task's plan. If they don't cover a file, read the project's plan docs before you place it. Don't guess from file names.
-2. One commit per feature, fix, refactor or breaking change. If it's all one thing, it's one commit.
+2. One commit per feature, fix, refactor or breaking change. If it's all one thing, it's one commit, even with many files. Never split it by layer: its state, view and logic go together.
 3. Each commit is complete and builds on its own. It never imports something that arrives in a later commit, and translations go with the code that uses them.
 4. Each commit can be reverted alone, doesn't break `main` and tells a clear story.
 5. Order: refactor first, because the rest depends on it, then the feature or fix, and tests last, because they verify it.

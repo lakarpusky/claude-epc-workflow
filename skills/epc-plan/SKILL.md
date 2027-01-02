@@ -16,7 +16,7 @@ Write `plan.md` with my request word for word, and the text of the issue if ther
 - **Each assumption** the plan depends on, with the line or doc link that proves it, or `NOT CHECKED`.
 - **`Not included`:** cases the request works without, with their cost. Don't add them: I choose.
 
-Then write the steps in `task.md`. A step is one change you can check on its own. If the request is really several tasks in different contexts, load `epc-big-tasks` and split it. A context has its own files, skills and decisions. Many steps or many files for a single result are still one task.
+Then write the steps in `task.md`. A step is one change you can check on its own. If the request is a list or really holds several tasks, load `epc-big-tasks`. The context is the task itself, not its state, view or logic. Many steps or many files for a single result are still one task.
 
 If it's the same change in many files, read each one before you group them. Do one first to prove the approach, then the rest, and list the ones to leave alone and why.
 
@@ -36,7 +36,7 @@ To refactor code that's old or that many things depend on, first list everything
 
 It comes to me, without asking `review`, if:
 
-- the mode is `architect` or `emergency`, or it has parts
+- the mode is `architect` or `emergency`
 - something in it is `Always the user's` in `review-standards`
 - it depends on something marked `NOT CHECKED`, or the cause isn't proven
 - two options are close, or I'd give something up with the one you recommend
@@ -48,4 +48,4 @@ Otherwise give the `review` agent the plan's path and the list in `Skills`, and 
 - **`FIX`:** update only the parts it marked, and start. If the line a finding cites doesn't say what it claims, drop it and write the proof in `review.md`. If you disagree with the solution, or read my words differently, it comes to me.
 - **`ASK THE USER`:** update the parts marked with a `P` first, then bring me only the questions, starting with any about my request.
 
-When it comes to me, set the status to `waiting for me` and use `DECIDE`. I may edit the files, so read them again before starting.
+When it comes to me, set the status to `waiting for me` and use `DECIDE`. In a big plan, `epc-big-tasks` says when to ask me. I may edit the files, so read them again before starting.

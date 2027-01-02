@@ -4,7 +4,7 @@ Give Claude Code a task and get back a commit you can trust.
 
 - **`/epc`** explores, plans, codes and tests, all in one conversation.
 - **`review`**, a separate agent, checks the plan and the code.
-- **You** decide only what the project can't answer, and confirm the commit.
+- **You** decide only what the project can't answer, and confirm the commit. In a big plan, it commits each finished task by itself.
 
 > Built for `/model sonnet` and `/effort high` on a Pro plan.
 
@@ -14,9 +14,9 @@ You only act in the green boxes.
 
 - **It reports** only what the diff can't show: its decisions, the risks, what else is affected and bugs it found.
 - **It writes tests** only when you ask.
-- **It never** opens a browser, runs E2E specs, installs dependencies or commits without your yes.
+- **It never** opens a browser, runs E2E specs, installs dependencies or pushes.
 
-> **Work in progress:** when a task ends with nothing to report, it will commit by itself.
+> **Work in progress:** a simple task will commit by itself too, when it ends with nothing to report.
 
 ## Install
 
@@ -37,7 +37,7 @@ git pull && ./install.sh
 
 These two are up to you, because it never touches them:
 
-- **`settings.json`:** copy the `PostToolUse` block into yours, or the lint hook won't run. The rest is only a reference.
+- **`settings.json`:** copy the `PostToolUse` block into yours, or the lint hook won't run. The rest is only a reference. If you have `git commit` under `ask`, big plans will stop at each commit.
 - **`CLAUDE.md`:** optional. See [Companions.md](./Companions.md).
 
 In each project, keep `tasks/` out of git. `/epc` saves its work there:
@@ -63,7 +63,7 @@ Put a mode first to change how it works:
 
 > The default is `standard`: it does every step, and you don't need to type it.
 
-- **Big tasks** are split into parts, each with its own review and commit.
+- **Big plans,** such as a QA list, run from start to end without stopping. Each item has its own folder, review and commit, and `task.md` is the index to check them one by one.
 - **Your own notes:** the plan and the state are in `tasks/<name>/`. You can write a `task.md` there first and start from it.
 
 ## What's included
