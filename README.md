@@ -8,11 +8,11 @@ Give Claude Code a task and get back a commit you can trust.
 
 > `/epc` uses your session's model. `review` and `e2e-pilot` use Sonnet, and `Explore` uses Haiku. To change them, edit `model:` and `effort:` in their files, in [`agents/`](./agents).
 
-Every task goes through the same cycle. The plan decides how many times it runs, and what happens when a task ends:
+Every task goes through the same cycle, and a big plan repeats it for each of its tasks:
 
-![The task cycle on top, and below it how a simple plan and a big plan use it](./docs/workflow.svg)
+![The task cycle: explore, plan, code, fix, check again and commit. The review agent checks the plan and the code](./docs/task-cycle.svg)
 
-While it runs, you only act in the green boxes. See [what each step does and why](./docs/how-it-works.md).
+A task stops only when it needs you. See [what each step does and why](./docs/how-it-works.md), and how simple and big plans use the cycle.
 
 - **It reports** only what the diff can't show: its decisions, the risks, what else is affected and bugs it found.
 - **It proves** that each task works with a small check in `tasks/`, which is never committed. If code can't prove it, it says so.

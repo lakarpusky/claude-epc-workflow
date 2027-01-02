@@ -4,6 +4,8 @@ You give `/epc` a plan and leave it working. You come back to commits you can ch
 
 ![The task cycle on top, and below it how a simple plan and a big plan use it](./workflow.svg)
 
+While it runs, you only act in the green boxes.
+
 ## One task, one commit
 
 A task is one result you can check on its own, however many steps or files it takes.
