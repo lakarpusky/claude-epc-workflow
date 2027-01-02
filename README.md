@@ -4,7 +4,7 @@ Give Claude Code a task and get back a commit you can trust.
 
 - **`/epc`** explores, plans, codes, tests and commits, all in one conversation.
 - **`review`**, a separate agent, checks the plan and the code.
-- **You** start it, and decide only what the project can't answer.
+- **You** start it, decide only what the project can't answer, and review the result like any PR.
 
 > `/epc` uses your session's model. `review` and `e2e-pilot` use Sonnet, and `Explore` uses Haiku. To change them, edit `model:` and `effort:` in their files, in [`agents/`](./agents).
 
@@ -12,7 +12,7 @@ Every task goes through the same cycle. The plan decides how many times it runs,
 
 ![The task cycle on top, and below it how a simple plan and a big plan use it](./docs/workflow.svg)
 
-You only act in the green boxes. See [what each step does and why](./docs/how-it-works.md).
+While it runs, you only act in the green boxes. See [what each step does and why](./docs/how-it-works.md).
 
 - **It reports** only what the diff can't show: its decisions, the risks, what else is affected and bugs it found.
 - **It proves** that each task works with a small check in `tasks/`, which is never committed. If code can't prove it, it says so.
@@ -92,7 +92,7 @@ Put a mode first to change how it works:
 **Two hooks:**
 
 - [`lint-edited.sh`](./hooks/lint-edited.sh): lints each JS or TS file after an edit
-- [`commit-gate.sh`](./hooks/commit-gate.sh): blocks the commit until `review` approves the task, or you settle it. It starts with `/epc`, so you don't have to set it up.
+- [`commit-gate.sh`](./hooks/commit-gate.sh): blocks the commit until `review` approves the task, or you settle it. It starts with `/epc`, so you don't have to set it up, and it doesn't apply to `quick`.
 
 ## Make it yours
 
