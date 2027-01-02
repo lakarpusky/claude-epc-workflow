@@ -15,11 +15,10 @@ Every task goes through the same cycle. The plan decides how many times it runs,
 You only act in the green boxes. See [what each step does and why](./docs/how-it-works.md).
 
 - **It reports** only what the diff can't show: its decisions, the risks, what else is affected and bugs it found.
-- **It commits** each task when its checks pass and `review` approves it. If no test proves it, it says so.
-- **It writes tests** only when you ask, and updates the ones that your change made outdated.
+- **It proves** that each task works with a small check in `tasks/`, which is never committed. If code can't prove it, it says so.
+- **It commits** each task when its proof and its checks pass and `review` approves it.
+- **It writes project tests** only when you ask, and updates the ones that your change made outdated.
 - **It never** opens a browser, runs E2E specs, installs dependencies or pushes.
-
-> **Work in progress:** soon, each commit will include the tests that prove it.
 
 ## Install
 
@@ -67,7 +66,7 @@ Put a mode first to change how it works:
 
 > The default is `standard`: it does every step, and you don't need to type it.
 
-- **Big plans,** such as a QA list, run from start to end without stopping. Each item has its own folder, review and commit, and `task.md` is the index to check them one by one.
+- **Big plans,** such as a QA list, run from start to end without stopping. Each item has its own folder, proof, review and commit, and `task.md` is the index to check them one by one.
 - **Your own notes:** the plan and the state are in `tasks/<name>/`. You can write a `task.md` there first and start from it.
 
 ## What's included
@@ -90,7 +89,10 @@ Put a mode first to change how it works:
 - [`Explore`](./agents/explore.md): searches the code
 - [`e2e-pilot`](./agents/e2e-pilot.md): writes Playwright specs
 
-A [hook](./hooks/lint-edited.sh) also lints each JS or TS file after an edit.
+**Two hooks:**
+
+- [`lint-edited.sh`](./hooks/lint-edited.sh): lints each JS or TS file after an edit
+- [`commit-gate.sh`](./hooks/commit-gate.sh): blocks the commit until `review` approves the task, or you settle it. It starts with `/epc`, so you don't have to set it up.
 
 ## Make it yours
 
