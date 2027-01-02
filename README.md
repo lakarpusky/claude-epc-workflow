@@ -2,17 +2,15 @@
 
 Give Claude Code a task and get back a commit you can trust.
 
-- **`/epc`** explores, plans, codes, tests and commits, all in one conversation.
+- **`/epc`** explores, plans, codes, proves that it works and commits, all in one conversation.
 - **`review`**, a separate agent, checks the plan and the code.
 - **You** start it, decide only what the project can't answer, and review the result like any PR.
-
-> `/epc` uses your session's model. `review` and `e2e-pilot` use Sonnet, and `Explore` uses Haiku. To change them, edit `model:` and `effort:` in their files, in [`agents/`](./agents).
 
 Every task goes through the same cycle, and a big plan repeats it for each of its tasks:
 
 ![The task cycle: explore, plan, code, fix, check again and commit. The review agent checks the plan and the code](./docs/task-cycle.svg)
 
-A task stops only when it needs you. See [what each step does and why](./docs/how-it-works.md), and how simple and big plans use the cycle.
+A task stops only when it needs you. See [how it works, step by step](./docs/how-it-works.md).
 
 - **It reports** only what the diff can't show: its decisions, the risks, what else is affected and bugs it found.
 - **It proves** that each task works with a small check in `tasks/`, which is never committed. If code can't prove it, it says so.
@@ -98,7 +96,8 @@ Put a mode first to change how it works:
 
 - **Your standards:** edit `review-standards`. For one project only, add `.claude/skills/review-cases/SKILL.md` there.
 - **Your language:** add `~/.claude/skills/<language>/SKILL.md`, and `/epc` loads it when needed. Its `references/review.md` is read only by `review`.
-- **Your corrections:** `/ruminate [days]` reads what you typed in past conversations and proposes rules. Claude Code deletes them after 30 days, unless you raise `cleanupPeriodDays`.
+- **Your corrections:** `/ruminate [days]` reads what you typed in past conversations and proposes rules. Claude Code deletes those conversations after 30 days, unless you raise `cleanupPeriodDays`.
+- **Your models:** `/epc` uses your session's model, `review` and `e2e-pilot` use Sonnet, and `Explore` uses Haiku. Edit `model:` and `effort:` in [`agents/`](./agents).
 
 ## Why one conversation
 
