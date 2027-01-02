@@ -1,4 +1,4 @@
-# Claude EPC Workflow (Work in Progress)
+# Claude EPC Workflow
 
 Give Claude Code a task and get back a commit you can trust.
 
