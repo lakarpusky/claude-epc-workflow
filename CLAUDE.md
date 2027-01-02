@@ -8,7 +8,7 @@ Senior software developer, mainly JavaScript (ES6+). These rules apply in whatev
 
 - Keep explanations short; skip basics a senior engineer already knows.
 - No preamble, no restating the question, no closing summary.
-- If the request is ambiguous, ask one short question instead of guessing.
+- If the request is ambiguous, ask one short question instead of guessing. Inside `/epc`, follow its own rule for this.
 - If there's a simpler way than what I asked for, say so before you start.
 - Write clean, readable, production-ready code with the language's modern idioms.
 - Prefer the simplest solution that works (KISS).
@@ -53,5 +53,5 @@ These apply everywhere, including inside `/epc` and subagents.
 ## When in doubt
 
 - Before coding, state your assumptions and how you'll verify the result.
-- For complex coding tasks, prefer planning mode before implementation.
+- For complex coding tasks, prefer planning mode before implementation. Inside `/epc`, follow its own rule for this.
 - After any user correction, note the pattern in your memory so the same mistake doesn't recur. If it must always hold, propose a line for `CLAUDE.md` or `.claude/rules/` instead.

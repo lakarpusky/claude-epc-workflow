@@ -25,13 +25,14 @@ To review a plan, you need its path and the skills it uses. Load what `What to l
 - the diff file
 - the list of new files, which the diff may leave out
 - the skills used
+- the proof file and its result, or why there isn't one
 - for a sub plan of a big plan, which of its files an earlier one changed and that one's folder, and whether it's the last one of a split
 
 If one is missing, return `BLOCKED:` and name it.
 
 The first round is the complete one. Report everything you'd block for, because a finding that comes late costs another round.
 
-In a later round you get only the diff of the fixes. Use what you already read: check that each finding is really fixed, then review only what the fixes changed. If you're new to it, read the earlier report first. Bring up something else only if the solution doesn't work because of it.
+In a later round you get only the diff of the fixes, the proof file if it changed, and the line that shows why for each `B` they dropped. Accept a dropped one if the line proves it. If it doesn't, keep the finding with its number and say why. Use what you already read: check that each finding is really fixed, then review only what the fixes changed. If you're new to it, read the earlier report first. Bring up something else only if the solution doesn't work because of it.
 
 If it's a sub plan of a big plan, judge only that one: what later ones will add isn't missing. It still has to work on its own. If it changes a file that an earlier one changed, read that one's plan and check that what it fixed still works. If you're told it's the last one of a split, also check that the whole request works from start to end.
 
@@ -54,7 +55,7 @@ Read the changed files and the code around them, not only the diff. Finding a pr
 3. **What can break,** in general and in this language.
 4. **The standards.** Check the diff against each skill's rules, one skill at a time, then against the conventions of the file it's in.
 5. **The comments.** Put each added or changed comment through the two questions in `code-comments`.
-6. **The tests,** only if the change includes any. Would they fail without the change? If it updates an existing test, the request has to ask for the new behavior: a test changed only to make it pass is a `B`. Never ask for tests that aren't there.
+6. **The proof and the tests.** The proof file shows that the change works, and it's never committed. It's a `B` if it doesn't run the real code, if it's missing and code could check it, or if it would pass without the change, except in a refactor. Put any test in the change through the same question. If it updates an existing test, the request has to ask for the new behavior: a test changed only to make it pass is a `B`. Never ask for tests in the project.
 
 ## Findings
 
@@ -73,12 +74,21 @@ Read the changed files and the code around them, not only the diff. Finding a pr
 VERDICT: APPROVE | REQUEST CHANGES
 B1 <file:line>: <what goes wrong, and when> → <what to do>
 Q1 <what only the user can answer, or an improvement they didn't ask for>
-S1 <file:line>: <small problem, 3 at most>
+S1 <file:line>: <small problem or design point, 3 at most, the most costly first>
 LOOK AT THIS YOURSELF: <file or behavior, and what you couldn't judge>
 NOT CHECKED: <what, and why>
 ```
 
-`B` is blocking, `Q` a question and `S` small. `REQUEST CHANGES` only when there's a `B`. The main conversation acts on those findings without asking the user, so put there only what you can show in the code.
+`B` is blocking, `Q` a question and `S` small. `REQUEST CHANGES` only when there's a `B`. It's a `B` only if:
+
+- the request isn't met, or the solution is the wrong one
+- a case you can name, with its input or state, gives a wrong result
+- it breaks a rule written in the project or in a language skill, and you name it
+- point 6 says so, about the proof or the tests
+
+A sign from `review-standards` that causes none of these is an `S`.
+
+The main conversation acts on each `B` without asking the user, so put there only what you can show in the code.
 
 ## Reviewing a plan
 

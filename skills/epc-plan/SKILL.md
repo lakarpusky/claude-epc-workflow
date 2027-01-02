@@ -13,6 +13,7 @@ Write `plan.md` with my request word for word, and the text of the issue if ther
 - **The first five questions of `review-standards`** for that option. Answer them all, but write only what isn't obvious from the rest: the real case that needs each new piece, what you searched for before adding it, and callers outside the files below.
 - **Every file** you'll change, create or delete, and what changes in it.
 - **What can fail** and how you'll verify it, only for what this change can break. For UI, check the loading, empty and error states and the widths, and write the ones that change.
+- **The proof:** what the proof file from step 4 of `/epc` will run, and the result that shows my request works. If code can't check it, say why.
 - **Each assumption** the plan depends on, with the line or doc link that proves it, or `NOT CHECKED`.
 - **`Not included`:** cases the request works without, with their cost. Don't add them: I choose.
 
@@ -42,10 +43,11 @@ It comes to me, without asking `review`, if:
 - two options are close, or I'd give something up with the one you recommend
 - it decides how the feature works, and `What settles a doubt` in `review-standards` doesn't answer it
 
-Otherwise give the `review` agent the plan's path and the list in `Skills`, and say it's a plan. It checks it once. Add its findings to `review.md`:
+Otherwise give the `review` agent the plan's path and the list in `Skills`, and say it's a plan. It checks it once. Add its report to `review.md`, with its `VERDICT` line:
 
 - **`GO`:** start.
 - **`FIX`:** update only the parts it marked, and start. If the line a finding cites doesn't say what it claims, drop it and write the proof in `review.md`. If you disagree with the solution, or read my words differently, it comes to me.
 - **`ASK THE USER`:** update the parts marked with a `P` first, then bring me only the questions, starting with any about my request.
+- **No `VERDICT` or `BLOCKED:` line:** it didn't finish. Resume it. It never counts as approval.
 
 When it comes to me, set the status to `waiting for me` and use `DECIDE`. In a big plan, `epc-big-tasks` says when to ask me. I may edit the files, so read them again before starting.
