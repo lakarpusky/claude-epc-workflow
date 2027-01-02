@@ -1,6 +1,6 @@
 ---
 name: git-wizard
-description: Everything about working with git, from splitting, ordering and describing commits to merge and rebase conflicts, bisects, lost commits, force-push decisions, branch strategy, repository archaeology and emergency reverts. Use every time the user asks to commit and for any git problem, and never to commit without their yes, which a big plan in /epc already has.
+description: Everything about working with git, from splitting, ordering and describing commits to merge and rebase conflicts, bisects, lost commits, force-push decisions, branch strategy, repository archaeology and emergency reverts. Use every time the user asks to commit and for any git problem, and never to commit without their yes, which starting /epc already gives for its own task.
 ---
 
 # Git
@@ -9,7 +9,7 @@ For conflicts, rebases, bisects, reverts, lost commits or branch strategy, read 
 
 ## Limits
 
-Never commit, push, rewrite history, or drop or clear a stash unless the user asked for that exact action. The only exception is committing a finished sub plan of a big plan in `/epc`. If something is missing, stop and ask one question with the options.
+Never commit, push, rewrite history, or drop or clear a stash unless the user asked for that exact action. The only exception is the commit of a finished task in `/epc`, as its step 7 says. If something is missing, stop and ask one question with the options.
 
 ## What to remember
 
@@ -23,9 +23,9 @@ Read them before you start, and update them after something worth keeping.
 
 ## Commits
 
-Commit only when I ask, when I confirm it at the end of `/epc`, or when `/epc` finishes a sub plan of a big plan. Don't push unless I ask for that too. If the project has its own commit rules, in `CLAUDE.md`, its rules or your memory, follow those first.
+Commit only when I ask, or when `/epc` finishes a task. Don't push unless I ask for that too. If the project has its own commit rules, in `CLAUDE.md`, its rules or your memory, follow those first.
 
-This is the last step, so don't repeat what was already done in this conversation: no lint, tests, review or reading the diff again. Do only what's missing, such as reading the diff after `/clear`, or the second look at comments from `code-comments` if nobody did it. Don't change code here either, except to fix what a commit hook reports. If you or an automated review notice something, tell me and leave it.
+This is the last step of the task, so don't repeat what was already done in this conversation: no lint, tests, review or reading the diff again. Do only what's missing, such as reading the diff after `/clear`, or the second look at comments from `code-comments` if nobody did it. Don't change code here either, except to fix what a commit hook reports. If you or an automated review notice something, tell me and leave it.
 
 ### Split
 

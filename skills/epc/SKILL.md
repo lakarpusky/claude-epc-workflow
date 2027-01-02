@@ -28,20 +28,14 @@ A. <option>: <what I gain and lose> (recommended)
 B. <option>: <what I gain and lose>
 ```
 
-**You finished the code.** If none of these applies, say only `Nothing to report`:
+**You finished.** Say what you committed, and then only what applies:
 
 ```
+COMMITTED: <hash> <message>
 DECIDED: <a choice you made for me, or a change from the approved plan, and what settled it>
 RISK: <file:line>: <what can break, what I'd run into, a check that failed or didn't run, or a fix nobody reviewed>
 AFFECTS: <file:line>: <what else behaves differently now because it uses what you changed>
 FOUND: <file:line>: <a bug that was already there, proven in the code, that you didn't touch>
-```
-
-Then ask me to commit, as step 9 says:
-
-```
-COMMIT:
-1. <message>: <number of files>
 ```
 
 - Tell me only what the diff can't show me. Checks that passed, the approval from `review`, the cause of a bug, how to test it and what I asked for stay in the task files.
@@ -73,20 +67,34 @@ COMMIT:
    - If a repair causes a new kind of failure, stop and ask me. Don't repair the repair.
 
    When the code is done, run the script from `code-comments` with `Base`, and keep, shorten or delete each comment it lists.
-4. **Test.** Write tests only if I asked for them, and don't suggest them. Until step 7, run only the existing ones for the files you changed. If one fails because it checks the old behavior, ask me before you change it. If I asked for e2e specs, give them to `e2e-pilot`.
+4. **Test the task.** Write tests only if I asked for them, and don't suggest them. If I asked for e2e specs, give them to `e2e-pilot`. Run only the task's own tests: the existing ones for the files you changed, and any you wrote.
+
+   When a test fails, here or in step 8, find out why before you touch it:
+
+   - **The behavior shouldn't have changed:** fix the code.
+   - **The test expects the old behavior, and my request changed it on purpose:** update the test. Never change one only to make it pass.
+   - **My request doesn't settle which one it is,** and neither does `What settles a doubt` in `review-standards`: ask me.
 5. **Verify.** Compare the changed files (`git status`) with the plan. For one that isn't there, apply the rule in step 3 or undo it. Then run the lint, typecheck or compile commands from the project's `CLAUDE.md`, or from its manifest, only on what you changed. Check what a script does first, and skip any that rewrites files. Don't open a browser, run e2e specs or start an interactive program.
 6. **Review.** In `quick`, check your own diff, new files included, against each loaded skill. In the other modes, save the diff since `Base` to `changes.diff` in the task folder and give the `review` agent its path, the plan's path, the files git doesn't track yet and the list in `Skills`. Don't explain or defend your solution. Add its findings to `review.md`, and after each one, what you did.
 
    - **Fix every `B` without asking me,** even if it changes the solution. Then update the plan and remove what the old solution left behind. If the line it cites doesn't say what it claims, drop it and write the proof in `review.md`.
    - **Then resume the same `review` agent,** not a new one, with only the diff of the fixes. If it can't be resumed, start one with `review.md`. Three rounds at most. Fixing only an `S` doesn't need a round, but it goes under `RISK` as not reviewed.
+   - **After the last fix,** run the task's own tests and the lint again.
    - **Come to me** if you disagree with the solution or with what my request means, if the same number comes back, or if the third round still has a `B`. Set the status to `waiting for me` and use `DECIDE`, with the solution from `review` as A and yours as B, without recommending one.
-7. **Run the whole test suite once,** in every mode. If something fails because of your change, fix the code, not the test, rerun what failed, then do one last full run. If it still fails, or it isn't from your change, put it under `RISK`. If the suite can't even start, and not because of your change, write why in `task.md`, say it under `RISK` and don't run it again in this task.
-8. **Report** what `What you tell me` lists for finished code. Don't mention the findings from `review`: I read the diff first, and they're in `review.md`. Under `RISK`, say it if the change touches auth, stored data or widely shared code, so I run `/code-review`.
-9. **Ask me to commit.** In a big plan, don't ask: commit each sub plan as `epc-big-tasks` says. In a simple one, getting here means everything went well, so don't wait for me to say it. Load `git-wizard`, decide the groups and show them under `COMMIT`. Ask with two options: `Commit` or `Not yet`.
+7. **Commit it.** The task is done when its own tests and its checks passed, `review` approved the code and nothing in it waits for my answer. Then load `git-wizard` and commit it without asking me: starting `/epc` is my yes for this. If it isn't done, don't commit it.
 
-   - **`Commit`:** make exactly those commits, then say only which ones you made. It doesn't mean I tested it.
-   - **`Not yet`:** wait. If I tell you what's wrong, fix it, check it again and ask me again.
-   - **Don't ask** while a check fails because of this change, or a `DECIDE` has no answer.
+   - In `quick` there's no `review`, so your own check of the diff takes its place.
+   - If the tests don't exist or can't start, commit it and say under `RISK` that no test proves it.
+   - Never push, and never change a commit that's already made.
+8. **Test the app.** When every task is done, run the whole test suite, in every mode. In a big plan that's after the last task, as `epc-big-tasks` says.
+
+   - **If your changes broke tests,** find each cause as step 4 says. Each one is a new task, with the same steps and its own commit. Ten tests that fail for the same reason are one. The tests that failed are its own tests: if they don't pass, don't commit it.
+   - **Run the suite again after those tasks,** until there are no new failures. Five runs at most.
+   - **If a test still fails after its fix,** look for the cause again and try another approach. Don't adjust the one that didn't work.
+   - **What still fails after the fifth run** goes in the report. Remove the edits that didn't work, and say under `RISK` what fails and what you tried.
+   - **If a failure isn't from your changes,** don't fix it: put it under `RISK`.
+   - If the suite can't even start, and not because of your change, write why in `task.md`, say it under `RISK` and don't run it again in this task.
+9. **Report** what `What you tell me` lists for finished code. Don't mention the findings from `review`: they're in `review.md`. Under `RISK`, say it if the change touches auth, stored data or widely shared code, so I run `/code-review`.
 
 These steps decide how the work runs. Skills add knowledge to them, so put anything a skill wants stated into the plan and the report.
 
@@ -100,11 +108,11 @@ Use AskUserQuestion, one question at a time, with the options from `DECIDE`. If 
 
 - A question is a question: answer it and leave the code as it is. The same if I say I don't like something: offer an alternative and wait.
 - If I reject an edit with a reason, answer the reason, fix the edit and try again.
-- If I test it and it still fails, fix it without asking again: I already asked for it. If I reject a fix, rethink the approach instead of adjusting it.
-- If I ask you to undo something, remove only your own edits, by hand. Never use `git checkout`, `restore`, `stash` or `reset`: they take other work with them.
+- If I test it and it still fails, fix it without asking again: I already asked for it. Check it with the same steps and make a new commit. If I reject a fix, rethink the approach instead of adjusting it.
+- If I ask you to undo something, remove only your own edits, by hand. Never use `git checkout`, `restore`, `stash` or `reset`: they take other work with them. If it's already committed, load `git-wizard` and revert that commit.
 - If I say it works, or move on to something else, it's tested. Write it down and don't ask me to test it again.
 
-Load `git-wizard` for anything with git: commits, conflicts, bisects, lost commits or a revert. Never commit without my yes, and offer it only in step 9. A big plan already has it for its sub plans.
+Load `git-wizard` for anything with git: commits, conflicts, bisects, lost commits or a revert. In `/epc`, commit only as step 7 says.
 
 ## Task files
 
@@ -112,7 +120,7 @@ Keep the state of the work in files, not in the conversation, in `tasks/<short-t
 
 ```md
 # <task>
-Status: in progress | waiting for me | code done | committed | tested by me
+Status: in progress | waiting for me | committed | tested by me
 Plan approved by: me | review | nobody yet
 Skills: <each one you loaded, without the epc- ones>
 Base: <commit the work started from>

@@ -19,24 +19,26 @@ A big plan is a main goal made of sub plans. Each sub plan is a task, with one r
 
 1. Set it to `working` in the index. Load the skills it needs and read its code as it is now, because an earlier sub plan may have changed it.
 2. Set its `Base` to the output of `git stash create`, or to `HEAD` if it prints nothing. It saves the current state without changing anything, so the diff only has this sub plan.
-3. Do steps 2 to 8 of `/epc`, with the report in its `check.md`. `review` checks its plan and its code, and nobody reviews the main plan. Also tell `review`:
+3. Do steps 2 to 7 of `/epc`, which end with its commit, and write the report from step 9 in its `check.md`. Never run the whole suite here. `review` checks its plan and its code, and nobody reviews the main plan. Also tell `review`:
    - which of its files an earlier sub plan changed, and that one's folder, so it checks that it still works
    - if you made the split, whether this is the last one, so it checks that my whole request works
-4. When it's done, commit it and go on to the next.
+4. Go on to the next.
 
-**It's done** when its checks passed, `review` approved the code and nothing in it waits for my answer. If the only doubt left is something I have to see in the app, don't wait for me: finish it and write in `check.md` how to try it.
-
-**Commit it yourself.** Giving you a big plan is my yes for these commits, so don't ask me. Load `git-wizard` and follow its rules. It's normally one commit for each sub plan, and more only when that makes it easier to read. Never push.
+**It's normally one commit for each sub plan,** and more only when that makes it easier to read. If the only doubt left is something I have to see in the app, don't wait for me: finish it and write in `check.md` how to try it.
 
 **Its fix also solves others:** it's one commit, here. Before you mark another one as `fixed by <number>`, check in the code that it has the same cause.
 
-**You can't finish it,** because it needs a decision only I can make, something is missing outside this code, or `review` still has a `B` after the third round:
+**You can't finish it,** because it needs a decision only I can make, something is missing outside this code, `review` still has a `B` after the third round, or its test still fails after the fifth run of the suite:
 
 - Build and commit the part that's clear and works on its own, if there is one.
 - For the rest, save the diff in its folder and remove your edits by hand. Never leave them for the next commit.
 - Write what's missing, and from whom, in the index. Set it to `waiting for me` or `blocked`, and go on with the next one that doesn't need it.
 
 This is also what to do wherever `/epc` says to stop or ask me. Ask me before the end only if nothing else can go on without my answer.
+
+## Test the app
+
+When no sub plan can go on, do step 8 of `/epc`. Each sub plan already proved itself: this checks that they all work together. Each cause of a failure is a new sub plan, at the end of the index. If I answer something later and you finish more sub plans, do it again.
 
 ## Files
 

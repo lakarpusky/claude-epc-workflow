@@ -54,7 +54,7 @@ Read the changed files and the code around them, not only the diff. Finding a pr
 3. **What can break,** in general and in this language.
 4. **The standards.** Check the diff against each skill's rules, one skill at a time, then against the conventions of the file it's in.
 5. **The comments.** Put each added or changed comment through the two questions in `code-comments`.
-6. **The tests,** only if the change includes any. Would they fail without the change? Never ask for tests that aren't there.
+6. **The tests,** only if the change includes any. Would they fail without the change? If it updates an existing test, the request has to ask for the new behavior: a test changed only to make it pass is a `B`. Never ask for tests that aren't there.
 
 ## Findings
 
